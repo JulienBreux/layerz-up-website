@@ -46,7 +46,7 @@ Layerz Up is a small retro game for makers. Every "first" in 3D printing earns a
 
 ### The screen
 
-1. **Header:** language menu in the top left corner, level and XP, button to the next badge, pixel printer. The printer prints the current badge layer by layer, following the ticked steps.
+1. **Header:** language menu in the top right corner, level with the title (codes only on narrow screens), level and XP, button to the next badge, pixel printer. The printer prints the current badge layer by layer, following the ticked steps.
 2. **Toolbar:** filters (all, to earn, earned) and print counter.
 3. **Worlds:** one colour band per world, with its grid of badges.
 4. **Badge sheet:** drawing, difficulty, equipment needed, steps, description.
