@@ -1,167 +1,168 @@
-# Spécification de Layerz Up
+# Layerz Up specification
 
-Ce document décrit ce que fait le site, les décisions prises et les règles à respecter pour continuer à le faire évoluer. Il correspond à la version 1. **Quand une règle ou un badge change, mets à jour ce fichier dans la même pull request.**
+This document describes what the site does, the decisions behind it and the rules to follow when changing it. It matches version 1. **When a rule or a badge changes, update this file in the same pull request.**
 
-## 1. Le but
+## 1. Purpose
 
-Layerz Up est un petit jeu rétro pour les makers. Chaque « première fois » en impression 3D rapporte un badge. Pour chaque badge, le site montre d'abord les étapes pour y arriver, puis sa description.
+Layerz Up is a small retro game for makers. Every "first" in 3D printing earns a badge. For each badge, the site shows the steps to get there first, then its description.
 
-- **Pour qui :** tout le monde, du premier Benchy au modèle dessiné soi-même, quelle que soit la marque d'imprimante.
-- **Coût visé :** 0 €, hors nom de domaine.
-- **Ton :** tutoiement, phrases courtes, humour léger, conseils techniques justes.
+- **Audience:** everyone, from the first Benchy to a self-designed model, whatever the printer brand.
+- **Target cost:** €0, apart from the domain name.
+- **Tone:** friendly and informal, short sentences, light humour, accurate technical advice. The French text uses "tu".
 
-## 2. Les décisions prises
+## 2. Decisions
 
-| Sujet | Décision | Raison |
+| Topic | Decision | Reason |
 |---|---|---|
-| Nom | Layerz Up | Jeu de mots entre *level up* et *layer*. Domaine visé : `layerzup.com` |
-| Comptes | Aucun en version 1 | Pas de serveur à payer, pas de données personnelles à gérer |
-| Sauvegarde | Dans le navigateur, avec export et import d'un fichier | Conséquence de l'absence de comptes |
-| Hébergement | GitHub Pages, branche `main`, dossier racine | Gratuit, code et site au même endroit |
-| Technique | HTML, CSS et JavaScript simples, sans étape de build | Facile à lire, à modifier et à publier |
-| Polices | Servies par le site | Les visiteurs ne passent pas par un service tiers |
-| Langues | Anglais, français, portugais brésilien | Toucher plus de makers |
+| Name | Layerz Up | A pun on "level up" and "layer". Intended domain: `layerzup.com` |
+| Accounts | None in version 1 | No server to pay for, no personal data to manage |
+| Saved games | In the browser, with file export and import | Follows from having no accounts |
+| Hosting | GitHub Pages, `main` branch, root folder | Free, with code and site in one place |
+| Stack | Plain HTML, CSS and JavaScript, no build step | Easy to read, change and publish |
+| Fonts | Served by the site | Visitors never go through a third party |
+| Site languages | English, French, Brazilian Portuguese | Reach more makers |
+| Documentation language | English only | One language for every document in the repository |
 
-## 3. Le jeu
+## 3. The game
 
-### Gagner un badge
+### Earning a badge
 
-- **Badges à étapes :** le badge est gagné quand toutes les étapes sont cochées. Un bouton « Déjà fait, tout cocher » le donne d'un coup.
-- **Trophées :** ils se gagnent seuls quand le compteur d'impressions réussies atteint 1, 10 ou 100. Si le compteur redescend sous le seuil, le trophée est retiré.
-- **Badges secrets :** seul un indice est visible. Le nom, le dessin et la description apparaissent une fois le badge gagné.
-- La date d'obtention est enregistrée. Un badge gagné peut être annulé, sauf un trophée.
+- **Badges with steps:** earned when every step is ticked. An "Already done, tick all" button grants the badge at once.
+- **Trophies:** earned automatically when the counter of successful prints reaches 1, 10 or 100. If the counter drops below the threshold, the trophy is removed.
+- **Secret badges:** only a clue is visible. The name, drawing and description appear once the badge is earned.
+- The date earned is saved. An earned badge can be undone, except a trophy.
 
-### Points, niveaux et rangs
+### Points, levels and ranks
 
-| Difficulté | Points | Contour | Nombre de badges |
+| Difficulty | Points | Outline | Number of badges |
 |---|---|---|---|
-| Facile | 100 XP | Bronze | 10 |
-| Moyen | 200 XP | Argent | 16 |
-| Costaud | 400 XP | Or | 7 |
+| Easy | 100 XP | Bronze | 10 |
+| Medium | 200 XP | Silver | 16 |
+| Tough | 400 XP | Gold | 7 |
 
-- Le total possible est de 7 000 XP.
-- Un niveau tous les 500 XP, en partant du niveau 1.
-- Il y a 8 rangs, répartis également sur le total possible : Apprenti, Bricoleur, Opérateur, Maker, Artisan, Expert, Maître des couches, Légende. Ajouter des badges augmente ce total et décale donc les rangs.
+- The maximum total is 7,000 XP.
+- One level every 500 XP, starting at level 1.
+- There are 8 ranks, spread evenly over the maximum total: Apprentice, Tinkerer, Operator, Maker, Craftsman, Expert, Layer master, Legend. Adding badges raises that total, so it shifts the ranks.
 
-### L'écran
+### The screen
 
-1. **En-tête :** choix de la langue, niveau et XP, bouton vers le prochain badge, imprimante en pixels. Elle imprime le badge en cours, couche par couche, selon les étapes cochées.
-2. **Barre d'outils :** filtres (tous, à gagner, gagnés) et compteur d'impressions.
-3. **Mondes :** une bande de couleur par monde, avec sa grille de badges.
-4. **Fiche d'un badge :** dessin, difficulté, matériel nécessaire, étapes, description.
-5. **Pied de page :** export, import, son, remise à zéro, copyright avec lien GitHub.
+1. **Header:** language choice, level and XP, button to the next badge, pixel printer. The printer prints the current badge layer by layer, following the ticked steps.
+2. **Toolbar:** filters (all, to earn, earned) and print counter.
+3. **Worlds:** one colour band per world, with its grid of badges.
+4. **Badge sheet:** drawing, difficulty, equipment needed, steps, description.
+5. **Footer:** export, import, sound, reset, copyright with a GitHub link.
 
-**Easter egg :** trois clics sur la bobine orange de l'en-tête, ou le mot « spaghetti » tapé au clavier, font dérailler l'impression pendant cinq secondes. Il ne rapporte aucun badge. À ne pas confondre avec le badge secret `toc`, qui demande dix clics sur le reste de la scène.
+**Easter egg:** three clicks on the orange spool in the header, or typing "spaghetti" on the keyboard, make the print go wrong for five seconds. It earns no badge. Do not confuse it with the secret badge `toc`, which takes ten clicks on the rest of the scene.
 
-Gagner un badge déclenche des confettis et un son 8-bit, que l'on peut couper.
+Earning a badge triggers confetti and an 8-bit sound, which can be turned off.
 
-## 4. Les 33 badges
+## 4. The 33 badges
 
-**Monde 1 : les débuts** (`debuts`)
+**World 1: first steps** (`debuts`)
 
-| Id | Badge | Difficulté | Condition |
+| Id | Badge | Difficulty | Condition |
 |---|---|---|---|
-| `benchy` | Première impression | Facile | 5 étapes |
-| `filament` | Premier changement de filament | Facile | 4 étapes |
-| `couche` | Première couche parfaite | Facile | 4 étapes |
-| `spaghetti` | Premier raté | Facile | 4 étapes |
-| `supports` | Premiers supports | Facile | 4 étapes |
-| `lissage` | Premier lissage | Moyen | 4 étapes |
-| `buse` | Première buse 0.2 ou 0.8 | Moyen | 5 étapes |
-| `bouchon` | Première buse débouchée | Moyen | 5 étapes |
+| `benchy` | First print | Easy | 5 steps |
+| `filament` | First filament change | Easy | 4 steps |
+| `couche` | First perfect first layer | Easy | 4 steps |
+| `spaghetti` | First failure | Easy | 4 steps |
+| `supports` | First supports | Easy | 4 steps |
+| `lissage` | First ironing | Medium | 4 steps |
+| `buse` | First 0.2 or 0.8 nozzle | Medium | 5 steps |
+| `bouchon` | First unclogged nozzle | Medium | 5 steps |
 
-**Monde 2 : les matières** (`matieres`)
+**World 2: materials** (`matieres`)
 
-| Id | Badge | Difficulté | Condition |
+| Id | Badge | Difficulty | Condition |
 |---|---|---|---|
-| `multi` | Première impression multicolore | Moyen | 4 étapes |
-| `petg` | Premier PETG | Moyen | 4 étapes |
-| `tpu` | Premier TPU | Moyen | 5 étapes |
-| `technique` | Premier filament technique | Costaud | 5 étapes |
-| `sec` | Premier filament séché | Facile | 4 étapes |
-| `lumiere` | Première impression lumineuse | Moyen | 4 étapes |
-| `kilo` | Premier kilo consommé | Moyen | 4 étapes |
+| `multi` | First multicolour print | Medium | 4 steps |
+| `petg` | First PETG | Medium | 4 steps |
+| `tpu` | First TPU | Medium | 5 steps |
+| `technique` | First engineering filament | Tough | 5 steps |
+| `sec` | First dried filament | Easy | 4 steps |
+| `lumiere` | First print that glows | Medium | 4 steps |
+| `kilo` | First kilo used | Medium | 4 steps |
 
-**Monde 3 : la technique** (`technique-w`)
+**World 3: technique** (`technique-w`)
 
-| Id | Badge | Difficulté | Condition |
+| Id | Badge | Difficulty | Condition |
 |---|---|---|---|
-| `inserts` | Premiers inserts | Costaud | 5 étapes |
-| `marathon` | Première impression de plus de 24 h | Moyen | 5 étapes |
-| `articule` | Première pièce articulée | Facile | 4 étapes |
-| `filetage` | Premier filetage imprimé | Moyen | 4 étapes |
-| `aimant` | Premier aimant caché | Costaud | 5 étapes |
-| `bibuse` | Première impression bi-buse | Moyen | 4 étapes (double buse) |
-| `interface` | Premiers supports dans une autre matière | Costaud | 4 étapes (plusieurs matières) |
-| `debit` | Première calibration du débit | Moyen | 4 étapes |
+| `inserts` | First inserts | Tough | 5 steps |
+| `marathon` | First print over 24 h | Medium | 5 steps |
+| `articule` | First articulated print | Easy | 4 steps |
+| `filetage` | First printed thread | Medium | 4 steps |
+| `aimant` | First hidden magnet | Tough | 5 steps |
+| `bibuse` | First dual-nozzle print | Medium | 4 steps (dual nozzle) |
+| `interface` | First supports in another material | Tough | 4 steps (several materials) |
+| `debit` | First flow calibration | Medium | 4 steps |
 
-**Monde 4 : la création** (`creation`)
+**World 4: creation** (`creation`)
 
-| Id | Badge | Difficulté | Condition |
+| Id | Badge | Difficulty | Condition |
 |---|---|---|---|
-| `modele` | Premier modèle dessiné | Costaud | 4 étapes |
-| `partage` | Premier modèle partagé | Moyen | 4 étapes |
-| `reparation` | Première réparation | Moyen | 4 étapes |
-| `cadeau` | Premier cadeau imprimé | Facile | 4 étapes |
+| `modele` | First model of your own | Tough | 4 steps |
+| `partage` | First shared model | Medium | 4 steps |
+| `reparation` | First repair | Medium | 4 steps |
+| `cadeau` | First printed gift | Easy | 4 steps |
 
-**Le compteur** (`compteur`)
+**The counter** (`compteur`)
 
-| Id | Badge | Difficulté | Condition |
+| Id | Badge | Difficulty | Condition |
 |---|---|---|---|
-| `bronze` | Trophée de bronze | Facile | 1 au compteur |
-| `argent` | Trophée d'argent | Moyen | 10 au compteur |
-| `or` | Trophée d'or | Costaud | 100 au compteur |
+| `bronze` | Bronze trophy | Easy | 1 on the counter |
+| `argent` | Silver trophy | Medium | 10 on the counter |
+| `or` | Gold trophy | Tough | 100 on the counter |
 
-**Les secrets** (`secrets`)
+**Secrets** (`secrets`)
 
-| Id | Badge | Difficulté | Condition |
+| Id | Badge | Difficulty | Condition |
 |---|---|---|---|
-| `zero` | Au gramme près | Costaud | Bouton « Je l'ai fait » |
-| `miroir` | La boucle est bouclée | Moyen | Bouton « Je l'ai fait » |
-| `toc` | Toc toc toc | Facile | 10 clics sur l'imprimante |
+| `zero` | To the last gram | Tough | “I did it” button |
+| `miroir` | Full circle | Medium | “I did it” button |
+| `toc` | Knock knock | Easy | 10 clicks on the printer |
 
-## 5. Le style
+## 5. Style
 
-- **Ambiance :** jeu vidéo 8-bit, couleurs franches, contours épais couleur encre (`#24163c`), aucun dégradé.
-- **Une seule palette :** pas de thème sombre.
-- **Polices :** Press Start 2P pour les titres, Atkinson Hyperlegible pour le texte.
-- **Dessins :** des sprites de 16 × 16 pixels, écrits en code, sans fichier image.
-- **Accessibilité :** tout se fait au clavier, le focus est visible, et les animations s'arrêtent si le système demande de les réduire.
-- **Mobile :** aucun défilement horizontal à partir de 360 px de large.
+- **Mood:** 8-bit video game, bold flat colours, thick ink outlines (`#24163c`), no gradients.
+- **One palette:** no dark theme.
+- **Fonts:** Press Start 2P for titles, Atkinson Hyperlegible for text.
+- **Drawings:** 16 × 16 pixel sprites written in code, with no image files.
+- **Accessibility:** everything in the game works from the keyboard, focus is visible, and animations stop when the system asks for reduced motion.
+- **Mobile:** no sideways scrolling from 360 px wide.
 
-## 6. La technique
+## 6. Technical notes
 
-Tout est dans `index.html`. Le script contient :
+Everything is in `index.html`. The script contains:
 
-| Nom | Contenu |
+| Name | Content |
 |---|---|
-| `PAL` | Les couleurs des sprites, une lettre par couleur |
-| `W` | Les mondes et leurs badges, avec les textes français |
-| `TR` | Les badges et les mondes en anglais (`en`) et en portugais brésilien (`pt`) |
-| `U` | Les textes de l'interface dans les trois langues |
+| `PAL` | Sprite colours, one letter per colour |
+| `W` | Worlds and their badges, with the French text |
+| `TR` | Badges and worlds in English (`en`) and Brazilian Portuguese (`pt`) |
+| `U` | Interface text in the three languages |
 
-### Un badge dans `W`
+### A badge in `W`
 
-| Champ | Rôle |
+| Field | Role |
 |---|---|
-| `id` | Identifiant, unique et définitif |
-| `l` | Difficulté : 1, 2 ou 3 |
-| `t`, `d` | Titre et description |
-| `s` | Liste des étapes |
-| `p` | Le sprite |
-| `k` | Facultatif : matériel nécessaire (`dual` ou `mats`) |
-| `c` | Trophées : seuil du compteur |
-| `x` | Badges secrets : l'indice |
-| `auto` | Badge secret déclenché par le site, sans bouton |
+| `id` | Identifier, unique and permanent |
+| `l` | Difficulty: 1, 2 or 3 |
+| `t`, `d` | Title and description |
+| `s` | List of steps |
+| `p` | The sprite |
+| `k` | Optional: equipment needed (`dual` or `mats`) |
+| `c` | Trophies: counter threshold |
+| `x` | Secret badges: the clue |
+| `auto` | Secret badge triggered by the site, with no button |
 
-Un sprite est une suite de blocs `couleur x y largeur hauteur` sur une grille de 16 × 16, en base 36 (`a` vaut 10, `g` vaut 16). Exemple : `r1ae2` dessine un rectangle rouge en x = 1, y = 10, large de 14 et haut de 2.
+A sprite is a list of `colour x y width height` blocks on a 16 × 16 grid, in base 36 (`a` is 10, `g` is 16). For example, `r1ae2` draws a red rectangle at x = 1, y = 10, 14 wide and 2 high.
 
-### La sauvegarde
+### Saved games
 
-Deux clés dans le `localStorage` :
+There are two `localStorage` keys:
 
-- `layerup.lang` : la langue choisie (`en`, `fr` ou `pt`).
-- `layerup.v1` : la partie, au même format que le fichier exporté.
+- `layerup.lang`: the chosen language (`en`, `fr` or `pt`).
+- `layerup.v1`: the game, in the same format as the exported file.
 
 ```json
 {
@@ -174,50 +175,51 @@ Deux clés dans le `localStorage` :
 }
 ```
 
-`steps` contient la position des étapes cochées, `done` la date d'obtention, `prints` le compteur, `last` le dernier badge touché et `snd` l'état du son. Un fichier importé est vérifié avant d'être utilisé : les badges ou les étapes inconnus sont ignorés.
+`steps` holds the positions of the ticked steps, `done` the date earned, `prints` the counter, `last` the last badge touched and `snd` the sound setting. An imported file is checked before use: unknown badges and steps are ignored.
 
-Les clés commencent par `layerup`, l'ancien nom du projet. C'est voulu.
+The keys start with `layerup`, the project's former name. This is intentional.
 
-### La langue
+### Language selection
 
-Le site prend le choix déjà enregistré, sinon la première langue du navigateur qu'il connaît, sinon l'anglais.
+The site uses the saved choice, otherwise the first browser language it supports, otherwise English.
 
-## 7. Les règles à ne pas casser
+## 7. Rules not to break
 
-1. **Ne jamais renommer un `id` ni une clé de sauvegarde.** Les joueurs perdraient leurs badges.
-2. **Ne pas réordonner ni insérer d'étapes** dans un badge existant : la sauvegarde retient leur position. Ajouter une étape à la fin est possible.
-3. **Traduire chaque texte dans les trois langues**, avec le même nombre d'étapes.
-4. **N'appeler aucun service tiers** : ni police, ni script, ni mesure d'audience, sans en avoir décidé avant.
-5. **Ne rien mettre de privé dans le dépôt** : il est public, et GitHub Pages sert aussi ses fichiers.
+1. **Never rename an `id` or a storage key.** Players would lose their badges.
+2. **Do not reorder or insert steps** in an existing badge: saved games store their position. Adding a step at the end is fine.
+3. **Translate every site text into all three languages**, with the same number of steps.
+4. **Write all documentation in English**, including code comments, commits and pull requests.
+5. **Call no third-party service**, whether fonts, scripts or analytics, without deciding on it first.
+6. **Put nothing private in the repository:** it is public, and GitHub Pages serves its files too.
 
-### Ajouter un badge
+### Adding a badge
 
-1. Ajoute-le dans le bon monde de `W`, avec un nouvel `id` et son sprite.
-2. Ajoute ses textes dans `TR.en.b` et `TR.pt.b`.
-3. Mets à jour les tableaux des parties 3 et 4 de ce document.
-4. Vérifie la liste ci-dessous.
+1. Add it to the right world in `W`, with a new `id` and its sprite.
+2. Add its text to `TR.en.b` and `TR.pt.b`.
+3. Update the tables in sections 3 and 4 of this document.
+4. Go through the checklist below.
 
-### Vérifier avant de publier
+### Before publishing
 
-- [ ] La page s'ouvre sans erreur dans la console.
-- [ ] Les trois langues s'affichent, sans texte manquant.
-- [ ] Cocher toutes les étapes donne le badge, et il est toujours là après un rechargement.
-- [ ] Exporter, remettre à zéro puis importer redonne la même partie.
-- [ ] Rien ne déborde à 360 px de large.
+- [ ] The page opens with no console errors.
+- [ ] All three languages display, with no missing text.
+- [ ] Ticking every step earns the badge, and it is still there after a reload.
+- [ ] Exporting, resetting and importing brings back the same game.
+- [ ] Nothing overflows at 360 px wide.
 
-Une fusion dans `main` met le site public à jour.
+Merging into `main` updates the public site.
 
-## 8. La suite
+## 8. What's next
 
-**À faire**
+**To do**
 
-- Vérifier le site en ligne.
-- Réserver et brancher `layerzup.com`, de préférence avant de partager le lien : la progression est liée à l'adresse du site.
-- Faire relire les textes portugais par un maker brésilien.
-- Choisir une licence pour le code. Sans licence, personne n'a le droit de le réutiliser.
+- Check the live site.
+- Register and connect `layerzup.com`, ideally before sharing the link: progress is tied to the site's address.
+- Have a Brazilian maker proofread the Portuguese text.
+- Choose a licence for the code. Without one, nobody has permission to reuse it.
 
-**Idées, non décidées**
+**Ideas, not decided**
 
-- Des photos de vraies impressions et un logo.
-- D'autres badges.
-- Une version 2 avec comptes, synchronisation entre appareils et profils à partager, seulement si le site trouve son public. Elle demanderait un serveur et la gestion des données personnelles (RGPD).
+- Photos of real prints and a logo.
+- More badges.
+- A version 2 with accounts, sync between devices and shareable profiles, only if the site finds its audience. It would need a server and personal data management (GDPR).

@@ -103,7 +103,7 @@ dialog::backdrop{background:#24163ccc}
 {
 const $=i=>document.getElementById(i);
 const PAL={k:'#24163c',w:'#ffffff',g:'#b9bfd0',G:'#6d7390',r:'#e0245e',o:'#ff8a2b',y:'#ffd23f',b:'#3c9df0',B:'#1f5fb0',n:'#3fbf6b',p:'#ff8fbf',t:'#e2b98a',T:'#96592f',z:'#c9793f'};
-// Un dessin = des blocs « couleur x y largeur hauteur » sur une grille de 16 x 16 (chiffres en base 36).
+// A sprite is a list of "colour x y width height" blocks on a 16 x 16 grid (base 36 digits).
 const cup=c=>`${c}4186 ${c}2221 ${c}2213 ${c}2521 ${c}c221 ${c}d213 ${c}c521 ${c}7723 ${c}5a62 k4c82 w5213`;
 const W=[
 {id:'debuts',n:'Monde 1 : les débuts',c:'#a9e0ff',d:'Allumer, charger, rater, recommencer.',b:[
@@ -146,7 +146,7 @@ const W=[
 {id:'miroir',l:2,x:"Une imprimante qui prend soin d'elle-même.",t:'La boucle est bouclée',d:"Ton imprimante a fabriqué une pièce pour ton imprimante.",p:'k21cd w33a7 r5422 r9422 r5662 r9611 r7621 r7521 r6821 r8811 r7821 g4b81 k3e22 kbe22'},
 {id:'toc',l:1,auto:1,x:"Quelqu'un est là ? Frappe dix fois à la vitre.",t:'Toc toc toc',d:"On ne frappe pas à la vitre pendant l'impression. Mais elle ne t'en veut pas.",p:'w22c8 w4a32 w4c21 k5422 k9422 k5711 ka711 k6841'}]}];
 const ALL=W.flatMap(w=>w.b.map(b=>Object.assign(b,{w})));
-// Traductions : [titre, description, étapes, indice]. Le français est dans W, plus haut.
+// Translations: [title, description, steps, clue]. French is in W, above.
 const TR={
 en:{w:{debuts:["World 1: first steps","Switch on, load, fail, start again."],matieres:["World 2: materials","Colours, plastics and light."],'technique-w':["World 3: technique","Assemble, screw, insert, endure."],creation:["World 4: creation","From printer to workshop."],compteur:["The counter","Press +1 at the top of the page after each successful print. These trophies unlock by themselves."],secrets:["Secrets","One clue, that's all. The name appears once you earn the badge."]},
 b:{
@@ -265,11 +265,11 @@ let uid=0;
 const print=(b,f)=>{const h=Math.round(16*f),i='c'+uid++;return`<g opacity=".2">${blocks(b,PAL.k)}</g><clipPath id="${i}"><rect x="0" y="${16-h}" width="16" height="${h}"/></clipPath><g clip-path="url(#${i})">${blocks(b)}</g>`};
 const QM='<g fill="#4b2a78"><rect x="5" y="3" width="6" height="2"/><rect x="9" y="5" width="2" height="3"/><rect x="7" y="8" width="3" height="2"/><rect x="7" y="12" width="2" height="2"/></g>';
 const hid=b=>b.x&&!S.done[b.id];
-// Médaille : octogone en pixels, contour selon la difficulté, dessin révélé de bas en haut.
+// Medal: pixel octagon, outline set by difficulty, drawing revealed from the bottom up.
 const medal=(b,f=part(b))=>{const o=['','#c9793f','#8d95ad','#f0a800'][b.l],bg=S.done[b.id]?b.w.m||b.w.c:'#eceaf4';
  return`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${PAL.k}" d="M6 0h12v1h2v1h1v1h1v1h1v2h1v12h-1v2h-1v1h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-1H1v-2H0V6h1V4h1V3h1V2h1V1h2z"/><path fill="${o}" d="M6 1h12v1h2v1h1v1h1v2h1v12h-1v2h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/><path fill="${bg}" d="M7 3h10v1h2v1h1v2h1v10h-1v2h-1v1h-2v1H7v-1H5v-1H4v-2H3V7h1V5h1V4h2z"/><g transform="translate(4.5 4.5) scale(.9375)">${hid(b)?QM:print(b,f)}</g></svg>`};
 const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-// Easter egg : trois clics sur la bobine, ou « spaghetti » au clavier, et l'impression déraille.
+// Easter egg: three clicks on the spool, or "spaghetti" on the keyboard, and the print goes wrong.
 let egg=0,spool=0,typed='';
 function noodles(){let o='';for(let n=0;n<9;n++){let x=74,y=52,dx=n%2?2:-2;for(let i=0;i<46;i++){
   if(Math.random()<.22)dx=-dx;const flat=Math.random()<.62;if(flat)x+=dx;else y+=2;

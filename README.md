@@ -12,7 +12,7 @@ npx http-server .
 
 ## Edit it
 
-Start with the [specification](SPEC.md) (in French): decisions, badges, data formats and rules.
+Start with the [specification](SPEC.md): decisions, badges, data formats and rules.
 
 Everything is in `index.html`:
 
