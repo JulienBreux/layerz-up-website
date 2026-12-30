@@ -22,11 +22,12 @@ button,.btn{font:700 16px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;color:v
 button:active,.btn:active{transform:translateY(4px);box-shadow:none}
 :focus-visible,.btn:focus-within{outline:4px solid #e0245e;outline-offset:3px}
 button.go{background:#ffd23f}
-#foot a{color:#ffd23f;font-weight:700}#langs button{font-size:15px;padding:8px 12px}#langs [aria-pressed=true],#filters [aria-pressed=true]{background:#ffd23f}
+#foot a{color:#ffd23f;font-weight:700}#filters [aria-pressed=true]{background:#ffd23f}
 .band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
 .in{max-width:1180px;margin:auto}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-#hero{background:#79c7f7;padding-bottom:0;position:relative;overflow:hidden}
+#hero{background:#79c7f7;padding-top:max(84px,5vw);padding-bottom:0;position:relative;overflow:hidden}
+#langs{position:absolute;top:16px;left:16px;z-index:1;appearance:none;font:700 16px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%2324163c' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E") no-repeat right 12px center/14px 8px;border:3px solid var(--ink);border-radius:0;box-shadow:0 4px 0 var(--ink);padding:8px 38px 8px 12px;min-height:46px;cursor:pointer}
 #hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
 #hero .txt{padding-bottom:clamp(56px,7.5vw,92px);display:grid;gap:20px;align-self:center}
 #scene{padding:0;border:0;background:none;box-shadow:none;display:block;width:100%}
@@ -76,8 +77,8 @@ dialog::backdrop{background:#24163ccc}
 @media(max-width:640px){#hero .in{grid-template-columns:minmax(0,1fr)}#hero .txt{padding-bottom:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding-inline:6px}.card svg{width:80px;height:80px}.top h2{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf{display:none}}
 </style></head><body>
-<header id="hero" class="band"><div class="in">
-<div class="txt"><div class="row" id="langs" role="group"><button data-l="en" lang="en">English</button><button data-l="fr" lang="fr">Français</button><button data-l="pt" lang="pt-BR">Português</button></div><h1>Layerz Up <small>by Julien Breux</small></h1>
+<header id="hero" class="band"><select id="langs"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="pt" lang="pt-BR">Português</option></select><div class="in">
+<div class="txt"><h1>Layerz Up <small>by Julien Breux</small></h1>
 <p data-i="lead">Chaque première fois en impression 3D a son badge. Coche les étapes&nbsp;: il s'imprime couche par couche.</p>
 <div><div class="lv px"><span id="rank"></span><span id="xp"></span></div><div class="bar"><i id="xpb"></i></div></div>
 <div class="row"><button class="go" id="next"></button></div></div>
@@ -344,9 +345,9 @@ $('exp').onclick=async()=>{const data=JSON.stringify(S),filename='layerz-up.json
 function setLang(l){lg=l;L=U[l];document.documentElement.lang=L.loc;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);
  for(const[i,k]of[['minus','minus'],['plus','plus'],['tools','tools'],['scene','scene'],['langs','lang']])$(i).setAttribute('aria-label',L[k]);
- document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('langs').value=l;
  $('ask').hidden=true;$('msg').textContent='';draw()}
-$('langs').onclick=e=>{const l=e.target.dataset.l;if(l){try{localStorage.setItem(LK,l)}catch{}setLang(l)}};
+$('langs').onchange=e=>{const l=e.target.value;try{localStorage.setItem(LK,l)}catch{}setLang(l)};
 setLang(lg);
 }
 </script></body></html>
