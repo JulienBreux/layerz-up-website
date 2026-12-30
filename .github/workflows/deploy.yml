@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Where to run. Use self-hosted only when GitHub's runners are stuck.
+        type: choice
+        options: [ubuntu-latest, self-hosted]
+        default: ubuntu-latest
 
 permissions:
   contents: read
@@ -15,7 +21,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -26,13 +32,20 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      # Packs the site as actions/upload-pages-artifact does, but also works on macOS without GNU tar.
       - name: Collect the site files
+        env:
+          COPYFILE_DISABLE: 1
         run: |
           mkdir _site
-          cp -r index.html fonts _site/
-      - uses: actions/upload-pages-artifact@v4
+          cp -R index.html fonts _site/
+          tar --format=ustar -cf "$RUNNER_TEMP/artifact.tar" -C _site .
+      - uses: actions/upload-artifact@v4
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

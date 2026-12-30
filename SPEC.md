@@ -207,7 +207,7 @@ The site uses the saved choice, otherwise the first browser language it supports
 - [ ] Exporting, resetting and importing brings back the same game.
 - [ ] Nothing overflows at 360 px wide.
 
-Merging into `main` runs `.github/workflows/deploy.yml`, which updates the public site. The workflow can also be started by hand from the Actions tab. It only publishes `index.html` and `fonts/`: add any new site file to its "Collect the site files" step. In the repository settings, the Pages source must be "GitHub Actions".
+Merging into `main` runs `.github/workflows/deploy.yml`, which updates the public site. The workflow can also be started by hand from the Actions tab. When GitHub's own runners are stuck, start it with `self-hosted` and a temporary runner registered with `--ephemeral`, which takes one job and then removes itself. Never leave a self-hosted runner connected: the repository is public. It only publishes `index.html` and `fonts/`: add any new site file to its "Collect the site files" step. In the repository settings, the Pages source must be "GitHub Actions".
 
 ## 8. What's next
 
