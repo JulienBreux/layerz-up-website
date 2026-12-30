@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Layerz Up</title>
+<meta name="claude:search" content="A retro 8-bit achievement game for 3D printing, in English, French and Brazilian Portuguese. Makers tick off the steps of each first (first print, first supports, first TPU, first inserts), watch a pixel-art badge print layer by layer, and earn XP and levels. Bright video-game colour bands, pixel sprites and a pixel printer. Also: trophy tracker, badge collection, checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Retro 8-bit badges for every first in 3D printing. Free, no account.">
+<meta property="og:title" content="Layerz Up"><meta property="og:description" content="Retro 8-bit badges for every first in 3D printing. Free, no account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2324163c' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23e0245e' d='M1 5h6v2H1z'/%3E%3Cpath fill='%23ffd23f' d='M2 3h4v2H2z'/%3E%3Cpath fill='%233c9df0' d='M3 1h2v2H3z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Press Start 2P";src:url(fonts/ps2p.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/ah400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(fonts/ah700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{--ink:#24163c;margin:0;background:#24163c;color:var(--ink);color-scheme:light;font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;line-height:1.35;margin:0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.15;text-shadow:4px 4px 0 #fff}
+h2{font-size:clamp(18px,3vw,26px)}
+p{margin:0}
+svg{display:block;shape-rendering:crispEdges}
+button,.btn{font:700 16px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);padding:10px 16px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:active,.btn:active{transform:translateY(4px);box-shadow:none}
+:focus-visible,.btn:focus-within{outline:4px solid #e0245e;outline-offset:3px}
+button.go{background:#ffd23f}
+#foot a{color:#ffd23f;font-weight:700}#langs button{font-size:15px;padding:8px 12px}#langs [aria-pressed=true],#filters [aria-pressed=true]{background:#ffd23f}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#hero{background:#79c7f7;padding-bottom:0;position:relative;overflow:hidden}
+#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
+#hero .txt{padding-bottom:clamp(28px,5vw,56px);display:grid;gap:20px;align-self:center}
+#scene{padding:0;border:0;background:none;box-shadow:none;display:block;width:100%}
+#scene:active{transform:none}
+#scene svg{width:100%;height:auto;overflow:visible}
+.bar{height:26px;border:3px solid var(--ink);background:#fff;padding:3px}
+.bar i{display:block;height:100%;background:#e0245e;transition:width .4s steps(8)}
+.lv{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:14px;flex-wrap:wrap}
+#tools{background:#24163c;color:#fff;padding-block:18px}
+#tools .in{justify-content:space-between}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:24px}
+.head p{flex:0 0 100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:18px}
+.card{flex-direction:column;justify-content:flex-start;gap:10px;padding:16px 10px 14px;text-align:center;box-shadow:0 6px 0 var(--ink)}
+.card svg{width:96px;height:96px}
+.card small{font-weight:400;font-size:14px}
+.card.ok{background:#fff6c9}
+.empty{font-weight:700}
+#secrets{background:#4b2a78;color:#fff}
+#foot{background:#24163c;color:#fff;display:grid}
+#foot .in{display:grid;gap:18px;width:100%}
+#foot p{max-width:68ch}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+dialog{border:4px solid var(--ink);padding:0;width:min(94vw,620px);max-height:92vh;color:var(--ink);background:#fff;box-shadow:0 10px 0 var(--ink)}
+dialog::backdrop{background:#24163ccc}
+.top{display:flex;gap:18px;align-items:center;padding:20px;background:var(--c)}
+#dm{flex:none;width:clamp(88px,24vw,136px)}.top svg{width:100%;height:auto}
+.top h2{font-size:clamp(15px,3.6vw,20px);margin-bottom:8px}
+.bd{padding:20px;display:grid;gap:16px}
+.bd h3{font-size:14px}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.st label{display:flex;gap:12px;padding:8px 0;cursor:pointer;min-height:44px}
+.st input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:3px solid var(--ink);background:#fff;cursor:pointer}
+.st input:checked{background:#e0245e;box-shadow:inset 0 0 0 4px #fff}
+.win{background:#ffd23f;border:3px solid var(--ink);padding:14px;font-size:14px;text-align:center}
+.win.pop{animation:pop .5s steps(5)}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}}
+@keyframes head{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+.nz{animation:head 2.4s steps(14) infinite}
+.cf{position:fixed;inset:0;margin:0;padding:0;border:0;background:none;width:auto;height:auto;max-width:none;max-height:none;overflow:hidden;pointer-events:none;box-shadow:none}
+.cf i{position:absolute;top:-14px;width:12px;height:12px;animation:fall 1.8s steps(18) forwards}
+@keyframes fall{to{top:104%}}
+[hidden]{display:none!important}
+@media(max-width:640px){#hero .in{grid-template-columns:minmax(0,1fr)}#hero .txt{padding-bottom:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding-inline:6px}.card svg{width:80px;height:80px}.top h2{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf{display:none}}
+</style></head><body>
+<header id="hero" class="band"><div class="in">
+<div class="txt"><div class="row" id="langs" role="group"><button data-l="en" lang="en">English</button><button data-l="fr" lang="fr">Français</button><button data-l="pt" lang="pt-BR">Português</button></div><h1>Layerz Up</h1>
+<p data-i="lead">Chaque première fois en impression 3D a son badge. Coche les étapes&nbsp;: il s'imprime couche par couche.</p>
+<div><div class="lv px"><span id="rank"></span><span id="xp"></span></div><div class="bar"><i id="xpb"></i></div></div>
+<div class="row"><button class="go" id="next"></button></div></div>
+<button id="scene" aria-label="L'imprimante"></button>
+</div></header>
+<nav id="tools" class="band" aria-label="Filtres et compteur"><div class="in row">
+<div class="row" id="filters"><button data-f="all" data-i="all">Tous</button><button data-f="todo" data-i="todo">À gagner</button><button data-f="done" data-i="won">Gagnés</button></div>
+<div class="row"><span><span data-i="cnt">Impressions réussies :</span> <b id="cnt"></b></span><button id="minus" aria-label="Retirer une impression">−1</button><button id="plus" class="go" aria-label="Ajouter une impression">+1</button></div>
+</div></nav>
+<main id="worlds"></main>
+<footer id="foot" class="band"><div class="in">
+<h2 data-i="game">Ta partie</h2>
+<p data-i="info">Ta progression reste dans ce navigateur, sans compte. Exporte-la de temps en temps : si tu vides les données du navigateur, elle disparaît.</p>
+<div class="row"><button id="exp" class="go" data-i="exp">Exporter ma partie</button><label class="btn"><span data-i="imp">Importer une partie</span><input type="file" id="imp" accept=".json,application/json"></label><button id="snd"></button><button id="rst" data-i="rst">Recommencer à zéro</button></div>
+<div class="row" id="ask" hidden><b id="askt"></b><button id="yes" class="go" data-i="yes">Oui</button><button id="no" data-i="no">Annuler</button></div>
+<p id="msg" role="status"></p>
+<p>© 2026 <a href="https://github.com/JulienBreux" rel="author">JulienBreux</a></p>
+<p><small data-i="legal">Projet de passionné, sans lien avec les fabricants d'imprimantes cités.</small></p>
+</div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="cf" class="cf" popover="manual" aria-hidden="true"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const PAL={k:'#24163c',w:'#ffffff',g:'#b9bfd0',G:'#6d7390',r:'#e0245e',o:'#ff8a2b',y:'#ffd23f',b:'#3c9df0',B:'#1f5fb0',n:'#3fbf6b',p:'#ff8fbf',t:'#e2b98a',T:'#96592f',z:'#c9793f'};
+// Un dessin = des blocs « couleur x y largeur hauteur » sur une grille de 16 x 16 (chiffres en base 36).
+const cup=c=>`${c}4186 ${c}2221 ${c}2213 ${c}2521 ${c}c221 ${c}d213 ${c}c521 ${c}7723 ${c}5a62 k4c82 w5213`;
+const W=[
+{id:'debuts',n:'Monde 1 : les débuts',c:'#a9e0ff',d:'Allumer, charger, rater, recommencer.',b:[
+{id:'benchy',l:1,t:'Première impression',d:"Benchy ou autre, ta machine a sorti son premier objet. Garde-le : dans un an, tu riras de ses défauts.",s:["Charge un filament PLA, le plus facile pour commencer","Choisis un modèle prêt à imprimer, comme le bateau Benchy","Découpe-le dans ton slicer avec le profil de ton imprimante","Surveille les premières couches","Laisse refroidir le plateau, puis décolle la pièce"],p:'r1822 r1ae2 r2cc2 w6575 b7722 ba722 r5392 kb122 b0eg1'},
+{id:'filament',l:1,t:'Premier changement de filament',d:"Une bobine sort, une autre entre. Le geste paraît banal, et tu vas le refaire des centaines de fois.",s:["Lance le déchargement depuis l'écran, pour que la buse chauffe","Retire l'ancien filament et bloque son extrémité sur la bobine","Coupe le nouveau en biseau et insère-le","Purge jusqu'à ce que la couleur soit nette"],p:'G222c G822c o4448 r4541 r4741 r4941 oa331 od337 kca32'},
+{id:'couche',l:1,t:'Première couche parfaite',d:"Lisse, régulière, bien accrochée. Tout ce qui tient debout commence par là.",s:["Lave le plateau à l'eau chaude et au liquide vaisselle","Lance le nivellement automatique","Imprime un grand carré d'une seule couche","Vérifie : ni trous entre les lignes, ni bourrelets"],p:'G5162 y6342 y7521 b29c2 k1be2 w2411 wd411 we211 w1611'},
+{id:'spaghetti',l:1,t:'Premier raté',d:"Un plat de spaghettis en plastique, servi froid. Personne n'y échappe, et c'est là qu'on apprend le plus.",s:["Arrête l'impression dès que tu vois le désastre","Prends une photo, elle fera rire les autres","Cherche la cause : adhérence, supports, filament humide ?","Corrige un seul réglage et relance"],p:'y39a3 y5762 o4841 o9a41 y2a11 yc811 r7522 re411 w1ce2 G3ea1'},
+{id:'supports',l:1,t:'Premiers supports',d:"Tu as imprimé au-dessus du vide, puis retiré l'échafaudage sans casser la pièce.",s:["Choisis un modèle avec un surplomb de plus de 45°","Active les supports, par exemple en arbre","Regarde l'aperçu couche par couche","Retire-les à la main ou à la pince, doucement"],p:'b13e3 b6648 g2618 g4618 gb618 gd618 k1ee1'},
+{id:'lissage',l:2,t:'Premier lissage',d:"La buse repasse sur la dernière couche comme un fer sur une chemise. Le dessus devient presque un miroir.",s:["Prends une pièce au dessus bien plat","Active le lissage (« ironing ») des surfaces supérieures","Imprime la même pièce sans lissage","Compare les deux à la lumière rasante"],p:'k5424 k5491 kd423 r47a4 r2921 r3812 G2bd1 w1311 w2111 w0611'},
+{id:'buse',l:2,t:'Première buse 0.2 ou 0.8',d:"Fini la 0.4 d'origine. En 0.2 tu vas chercher le détail, en 0.8 tu vas chercher la vitesse.",s:["Choisis : 0.2 pour une figurine, 0.8 pour un gros pot","Remplace la buse en suivant le guide de ton imprimante","Déclare le nouveau diamètre dans la machine et dans le slicer","Refais les calibrations, puis imprime","Avec une 0.2, évite les filaments chargés : ils la bouchent"],p:'o7122 G4382 y35a4 w4512 y5962 T7b22 o7d21'},
+{id:'bouchon',l:2,t:'Première buse débouchée',d:"Plus rien ne sortait. Tu as gardé ton calme, et le filament coule à nouveau.",s:["Repère les signes : extrudeur qui claque, lignes qui manquent","Chauffe la buse à la température du dernier filament utilisé","Tente une extraction à froid ou l'aiguille de nettoyage","Extrude quelques centimètres pour confirmer","Attention aux doigts : la buse dépasse 200 °C"],p:'G4282 g34a4 g5862 G7a22 r7442 k7c21 n7d21 y1b22 yd922 y1511 yd311'}]},
+{id:'matieres',n:'Monde 2 : les matières',c:'#ffd23f',m:'#6a45ad',d:'Couleurs, plastiques et lumière.',b:[
+{id:'multi',l:2,t:'Première impression multicolore',d:"Plusieurs couleurs, une seule pièce, aucun pinceau. Et une petite montagne de purge à côté.",s:["Charge au moins deux couleurs dans ton AMS, ton CFS ou équivalent","Peins le modèle dans le slicer, ou prends-en un déjà coloré","Vérifie la quantité de purge annoncée","Imprime, puis admire les transitions"],p:'r2266 y8266 b2866 n8866 w3321 w9321 w3921 w9921'},
+{id:'petg',l:2,t:'Premier PETG',d:"Plus solide que le PLA et plus à l'aise au soleil. Il file un peu, mais tu l'as dompté.",s:["Sèche la bobine si elle est restée à l'air","Choisis un plateau texturé : le PETG colle trop fort au lisse","Sélectionne le profil PETG","Imprime une pièce utile, comme un crochet"],p:'B6142 b5362 b458a w4883 w5612'},
+{id:'tpu',l:2,t:'Premier TPU',d:"Ça plie, ça rebondit, ça revient en place. Ton imprimante sait faire du souple.",s:["Vérifie par où ton imprimante accepte le TPU : souvent la bobine externe","Sèche-le bien, il boit l'humidité","Ralentis et garde le profil TPU","Imprime une coque, un pied ou un joint","Écrase la pièce : elle doit reprendre sa forme"],p:'p32a2 pb422 p36a2 p3822 p3aa2 pbc22 p3ea1'},
+{id:'technique',l:3,t:'Premier filament technique',d:"ABS, ASA, nylon ou chargé en carbone : tu joues avec les matériaux des grands.",s:["Choisis la matière selon l'usage : chaleur, soleil ou rigidité","Monte une buse en acier trempé si le filament est chargé en fibres","Ferme l'enceinte et laisse-la chauffer","Aère la pièce où tu imprimes","Laisse refroidir lentement avant d'ouvrir"],p:'k22c8 k4a82 k6c42 g3322 g7322 gb322 g5522 g9522 g3722 g7722 gb722 r7a22'},
+{id:'sec',l:1,t:'Premier filament séché',d:"Plus de crépitements ni de fils partout. L'ennemi était l'eau, depuis le début.",s:["Repère les signes : bruits de friture, fils, surface rugueuse","Lis la température de séchage sur la bobine","Sèche-la plusieurs heures dans un sécheur adapté","Range-la en boîte fermée avec un dessiccant"],p:'b7222 b6442 b5662 b4884 b5c62 w5912 o1222 od222 y1722 ye711'},
+{id:'lumiere',l:2,t:'Première impression lumineuse',d:"Éteinte, une plaque grise. Rétroéclairée, une image apparaît. Effet garanti.",s:["Choisis une lithophanie, un abat-jour ou une veilleuse","Prends un filament blanc ou translucide","Pour une lithophanie : à la verticale, remplissage 100 %, couches fines","Place une LED derrière, jamais une ampoule qui chauffe"],p:'y5162 y33a5 y4882 y6a41 g6b42 G6d41 w5421 w5412'},
+{id:'kilo',l:2,t:'Premier kilo consommé',d:"Mille grammes de plastique passés par la buse. Tu n'es plus en visite.",s:["Termine 250 g de filament","Atteins 500 g","Atteins 750 g","Atteins 1 kg, tous filaments confondus"],p:'k6141 k5222 k9222 G34aa G28c6 w7621 w8625 w7b41'}]},
+{id:'technique-w',n:'Monde 3 : la technique',c:'#ff9d8a',d:'Assembler, visser, insérer, durer.',b:[
+{id:'inserts',l:3,t:'Premiers inserts',d:"Du laiton dans du plastique : tes pièces se vissent et se dévissent sans jamais s'user.",s:["Achète des inserts filetés à chaud, M3 pour commencer","Prévois le diamètre de trou donné par le fabricant","Ajoute des parois autour du trou","Pose l'insert au fer à souder, bien droit, sans forcer","Laisse refroidir, puis visse"],p:'y428c k6242 T4511 T6511 T8511 Ta511 T5611 T7611 T9611 Tb611 T4981 T4b11 T6b11 T8b11 Tab11 w5711'},
+{id:'marathon',l:2,t:'Première impression de plus de 24 h',d:"Elle a tourné toute la nuit et tu as (presque) dormi. Un jour entier, sans une couche de travers.",s:["Vérifie qu'il reste assez de filament","Nettoie le plateau et soigne l'adhérence","Contrôle la première couche avant de t'éloigner","Garde un œil sur elle, en personne ou par caméra","Récupère la pièce après plus de 24 h"],p:'w4182 w23c8 w4b82 r4081 r1318 re318 r4d81 r2122 rc122 r2b22 rcb22 k7425 k9722'},
+{id:'articule',l:1,t:'Première pièce articulée',d:"Imprimée d'un bloc, et pourtant elle bouge. Le dragon trône sur le bureau.",s:["Choisis un modèle « print in place »","N'ajoute pas de supports","Vérifie que la première couche n'est pas écrasée","Décolle à froid et débloque chaque joint en douceur"],p:'n1933 G4a21 n6933 G9a21 nb636 ye311 yb411 kd711 r0b11'},
+{id:'filetage',l:2,t:'Premier filetage imprimé',d:"Ça visse, ça tient, ça dévisse. Le jeu de quelques dixièmes, c'est tout un art.",s:["Imprime un écrou et une vis de grande taille","Oriente l'axe du filetage à la verticale","Prévois un jeu de 0,2 à 0,4 mm","Visse à la main jusqu'au bout"],p:'g4182 G7121 g634b G5461 G5661 G5861 G5a61 G5c61 g7e21'},
+{id:'aimant',l:3,t:'Premier aimant caché',d:"L'impression s'arrête, tu glisses l'aimant, elle reprend. Personne ne saura comment il est entré.",s:["Prévois un logement un peu plus grand que l'aimant","Ajoute une pause juste avant la couche qui le recouvre","Vérifie la polarité, deux fois","Colle l'aimant : il ne doit ni dépasser ni sauter vers la buse","Relance et laisse la pièce se refermer"],p:'w2243 wa243 r2546 ra546 r2bc3 y7122 y7511 y6311'},
+{id:'bibuse',l:2,k:'dual',t:'Première impression bi-buse',d:"Deux buses, un seul objet, et beaucoup moins de purge. La danse est réglée au millimètre.",s:["Charge un filament différent pour chaque buse","Calibre le décalage entre les deux","Attribue chaque couleur ou matière à sa buse dans le slicer","Imprime et vérifie que les bords s'alignent"],p:'y1363 y2642 o3822 b9363 ba642 Bb822 o1b73 b8b73 k1ee1'},
+{id:'interface',l:3,k:'mats',t:'Premiers supports dans une autre matière',d:"Le support se détache d'un geste et la surface est nette. Tu ne reviendras pas en arrière.",s:["Choisis un duo qui ne colle pas : PLA et PETG, ou un filament de support dédié","Réserve cette matière à l'interface des supports","Règle la distance d'interface à 0","Imprime, puis détache le support d'un bloc"],p:'r23c3 r2638 rb638 w5668 g5761 g5961 g5b61 k1ee1'},
+{id:'debit',l:2,t:'Première calibration du débit',d:"Ni trop, ni trop peu. Tu as arrêté de croire les valeurs par défaut.",s:["Choisis un filament sec","Lance le test de débit de ton slicer","Repère l'échantillon le plus lisse","Enregistre la valeur dans un profil à ton nom"],p:'w4382 w25c6 n1722 n2522 y4322 y7221 oa322 oc522 rd722 k7625 k6821 k2bc1'}]},
+{id:'creation',n:'Monde 4 : la création',c:'#ffb3d3',d:"Passer de l'imprimante à l'atelier.",b:[
+{id:'modele',l:3,t:'Premier modèle dessiné',d:"Il n'existait nulle part, sauf dans ta tête. Maintenant il est posé sur la table.",s:["Choisis un logiciel : Tinkercad, Fusion, FreeCAD, Blender…","Mesure un objet réel au pied à coulisse","Dessine une pièce simple et utile","Imprime, corrige les cotes, réimprime"],p:'b1877 B6727 w2921 t7722 k6911 y9522 yb322 rd122 y8611 ya411 yc211'},
+{id:'partage',l:2,t:'Premier modèle partagé',d:"Quelque part, un inconnu imprime ton idée. C'est toute la beauté de la chose.",s:["Prends de belles photos de la pièce imprimée","Rédige une description avec les réglages conseillés","Choisis une licence","Publie sur MakerWorld, Printables ou ailleurs"],p:'w5462 w36a5 w18e3 n7727 n6841 n5961'},
+{id:'reparation',l:2,t:'Première réparation',d:"Un bouton, une charnière, un clip introuvable. L'objet repart pour dix ans.",s:["Trouve un objet cassé à la maison","Mesure la pièce, ou cherche son modèle en ligne","Choisis une matière adaptée à l'usage","Monte la pièce et vérifie qu'elle tient"],p:'g4225 ga225 g4683 g6946 G7c22 w4212 w6a13'},
+{id:'cadeau',l:1,t:'Premier cadeau imprimé',d:"« C'est toi qui l'as fait ? » Presque. Mais tu peux dire oui.",s:["Trouve une idée pour une personne précise","Personnalise-la : prénom, couleur, clin d'œil","Soigne les finitions","Offre-le"],p:'r37a7 p24c3 y742a y4232 y9232 k7311'}]},
+{id:'compteur',n:'Le compteur',c:'#a5ecd6',d:"Ajoute +1 en haut de page à chaque impression réussie. Ces trophées tombent tout seuls.",b:[
+{id:'bronze',l:1,c:1,t:'Trophée de bronze',d:"Une impression au compteur. Il fallait bien commencer.",p:cup('z')},
+{id:'argent',l:2,c:10,t:"Trophée d'argent",d:"Dix impressions réussies. Le plateau n'a plus le temps de refroidir.",p:cup('g')},
+{id:'or',l:3,c:100,t:"Trophée d'or",d:"Cent impressions réussies. Il va falloir une étagère, que tu imprimeras.",p:cup('y')}]},
+{id:'secrets',n:'Les secrets',c:'#b99be8',d:"Un indice, c'est tout. Le nom apparaît une fois le badge gagné.",b:[
+{id:'zero',l:3,x:"Finis ta dernière spire quand ta pièce finit aussi.",t:'Au gramme près',d:"La bobine s'est vidée pile à la fin de l'impression. Du talent, bien sûr. Pas du tout de la chance.",p:'G222c Gc22c t4681 T4782 t4981 w6732'},
+{id:'miroir',l:2,x:"Une imprimante qui prend soin d'elle-même.",t:'La boucle est bouclée',d:"Ton imprimante a fabriqué une pièce pour ton imprimante.",p:'k21cd w33a7 r5422 r9422 r5662 r9611 r7621 r7521 r6821 r8811 r7821 g4b81 k3e22 kbe22'},
+{id:'toc',l:1,auto:1,x:"Quelqu'un est là ? Frappe dix fois à la vitre.",t:'Toc toc toc',d:"On ne frappe pas à la vitre pendant l'impression. Mais elle ne t'en veut pas.",p:'w22c8 w4a32 w4c21 k5422 k9422 k5711 ka711 k6841'}]}];
+const ALL=W.flatMap(w=>w.b.map(b=>Object.assign(b,{w})));
+// Traductions : [titre, description, étapes, indice]. Le français est dans W, plus haut.
+const TR={
+en:{w:{debuts:["World 1: first steps","Switch on, load, fail, start again."],matieres:["World 2: materials","Colours, plastics and light."],'technique-w':["World 3: technique","Assemble, screw, insert, endure."],creation:["World 4: creation","From printer to workshop."],compteur:["The counter","Press +1 at the top of the page after each successful print. These trophies unlock by themselves."],secrets:["Secrets","One clue, that's all. The name appears once you earn the badge."]},
+b:{
+benchy:["First print","Benchy or not, your machine made its first object. Keep it: a year from now, its flaws will make you smile.",["Load some PLA, the easiest filament to start with","Pick a ready-to-print model, like the Benchy boat","Slice it with the profile for your printer","Watch the first layers go down","Let the plate cool, then pop the part off"]],
+filament:["First filament change","One spool out, another one in. It feels like nothing, and you will do it hundreds of times.",["Start unloading from the screen, so the nozzle heats up","Pull out the old filament and secure its end on the spool","Cut the new one at an angle and feed it in","Purge until the colour runs clean"]],
+couche:["First perfect first layer","Smooth, even, well stuck down. Everything that stands up starts here.",["Wash the plate with hot water and dish soap","Run automatic bed levelling","Print a large square, one layer thick","Check it: no gaps between lines, no ridges"]],
+spaghetti:["First failure","A plate of plastic spaghetti, served cold. It happens to everyone, and it teaches you the most.",["Stop the print as soon as you spot the disaster","Take a photo, others will enjoy it","Find the cause: adhesion, supports, damp filament?","Change a single setting and try again"]],
+supports:["First supports","You printed over thin air, then removed the scaffolding without breaking the part.",["Pick a model with an overhang steeper than 45°","Turn on supports, tree supports for example","Go through the preview layer by layer","Remove them gently, by hand or with pliers"]],
+lissage:["First ironing","The nozzle goes back over the last layer like an iron over a shirt. The top turns almost into a mirror.",["Take a part with a nice flat top","Turn on ironing for top surfaces","Print the same part without ironing","Compare the two under low, raking light"]],
+buse:["First 0.2 or 0.8 nozzle","Goodbye, stock 0.4. With a 0.2 you go after detail, with a 0.8 you go after speed.",["Choose: 0.2 for a miniature, 0.8 for a big pot","Swap the nozzle following your printer's guide","Set the new diameter on the machine and in the slicer","Run the calibrations again, then print","With a 0.2, avoid filled filaments: they clog it"]],
+bouchon:["First unclogged nozzle","Nothing was coming out. You kept calm, and the filament is flowing again.",["Spot the signs: clicking extruder, missing lines","Heat the nozzle to the temperature of the last filament used","Try a cold pull or the cleaning needle","Extrude a few centimetres to confirm","Mind your fingers: the nozzle goes above 200 °C"]],
+multi:["First multicolour print","Several colours, a single part, no paintbrush. And a small mountain of purge next to it.",["Load at least two colours in your AMS, CFS or equivalent","Paint the model in the slicer, or pick one already coloured","Check how much purge is announced","Print, then admire the transitions"]],
+petg:["First PETG","Tougher than PLA and happier in the sun. It strings a little, but you tamed it.",["Dry the spool if it was left out in the open","Use a textured plate: PETG sticks too hard to smooth ones","Select the PETG profile","Print something useful, like a hook"]],
+tpu:["First TPU","It bends, it bounces, it springs back. Your printer can do soft.",["Check where your printer accepts TPU: often the external spool","Dry it well, it soaks up moisture","Slow down and stick to the TPU profile","Print a case, a foot or a gasket","Squash the part: it should spring back into shape"]],
+technique:["First engineering filament","ABS, ASA, nylon or carbon-filled: you are playing with the grown-ups' materials.",["Choose the material for the job: heat, sun or stiffness","Fit a hardened steel nozzle if the filament contains fibres","Close the enclosure and let it warm up","Ventilate the room you print in","Let it cool slowly before opening"]],
+sec:["First dried filament","No more crackling, no more strings everywhere. Water was the enemy all along.",["Spot the signs: sizzling sounds, strings, rough surface","Read the drying temperature on the spool","Dry it for several hours in a suitable dryer","Store it in a sealed box with desiccant"]],
+lumiere:["First print that glows","Switched off, a grey plate. Lit from behind, a picture appears. Works every time.",["Choose a lithophane, a lampshade or a night light","Take a white or translucent filament","For a lithophane: upright, 100% infill, thin layers","Put an LED behind it, never a bulb that gets hot"]],
+kilo:["First kilo used","A thousand grams of plastic through the nozzle. You are no longer just visiting.",["Finish 250 g of filament","Reach 500 g","Reach 750 g","Reach 1 kg, all filaments combined"]],
+inserts:["First inserts","Brass inside plastic: your parts screw and unscrew without ever wearing out.",["Buy heat-set threaded inserts, M3 to start with","Use the hole diameter given by the manufacturer","Add extra walls around the hole","Set the insert with a soldering iron, straight, without forcing","Let it cool, then drive the screw in"]],
+marathon:["First print over 24 h","It ran all night and you (almost) slept. A whole day without a layer out of place.",["Check that there is enough filament left","Clean the plate and take care of adhesion","Check the first layer before you walk away","Keep an eye on it, in person or by camera","Collect the part after more than 24 h"]],
+articule:["First articulated print","Printed in one go, and yet it moves. The dragon now rules your desk.",["Choose a print-in-place model","Do not add supports","Check that the first layer is not squashed","Remove it cold and free each joint gently"]],
+filetage:["First printed thread","It screws in, it holds, it comes out. A few tenths of clearance, that is the whole art.",["Print a large nut and bolt","Stand the axis of the thread upright","Allow 0.2 to 0.4 mm of clearance","Screw it by hand all the way"]],
+aimant:["First hidden magnet","The print pauses, you slip the magnet in, it carries on. Nobody will know how it got there.",["Plan a pocket slightly larger than the magnet","Add a pause just before the layer that covers it","Check the polarity, twice","Glue the magnet: it must not stick out or jump to the nozzle","Resume and let the part close up"]],
+bibuse:["First dual-nozzle print","Two nozzles, one object and far less purge. A dance timed to the millimetre.",["Load a different filament for each nozzle","Calibrate the offset between the two","Assign each colour or material to its nozzle in the slicer","Print and check that the edges line up"]],
+interface:["First supports in another material","The support comes off in one move and the surface is clean. There is no going back.",["Choose a pair that does not bond: PLA and PETG, or a dedicated support filament","Use that material only for the support interface","Set the interface distance to 0","Print, then lift the support off in one piece"]],
+debit:["First flow calibration","Not too much, not too little. You stopped trusting the default values.",["Choose a dry filament","Run your slicer's flow test","Find the smoothest sample","Save the value in a profile of your own"]],
+modele:["First model of your own","It existed nowhere but in your head. Now it is sitting on the table.",["Choose a program: Tinkercad, Fusion, FreeCAD, Blender…","Measure a real object with calipers","Design a simple, useful part","Print, fix the dimensions, print again"]],
+partage:["First shared model","Somewhere, a stranger is printing your idea. That is the beauty of it.",["Take good photos of the printed part","Write a description with recommended settings","Choose a licence","Post it on MakerWorld, Printables or elsewhere"]],
+reparation:["First repair","A knob, a hinge, a clip nobody sells. The object is good for another ten years.",["Find something broken at home","Measure the part, or look for its model online","Choose a material that suits the job","Fit the part and check that it holds"]],
+cadeau:["First printed gift","“Did you make this?” Almost. But you can say yes.",["Find an idea for one particular person","Make it personal: a name, a colour, an inside joke","Take care of the finish","Give it"]],
+bronze:["Bronze trophy","One print on the counter. You have to start somewhere."],
+argent:["Silver trophy","Ten successful prints. The plate no longer has time to cool."],
+or:["Gold trophy","A hundred successful prints. You will need a shelf, and you will print it."],
+zero:["To the last gram","The spool ran out exactly as the print ended. Pure talent, of course. No luck involved.",null,"Use your last bit of filament just as your part finishes."],
+miroir:["Full circle","Your printer made a part for your printer.",null,"A printer that takes care of itself."],
+toc:["Knock knock","You don't knock on the glass during a print. But no hard feelings.",null,"Anyone home? Knock ten times on the glass."]}},
+pt:{w:{debuts:["Mundo 1: os primeiros passos","Ligar, carregar, errar, recomeçar."],matieres:["Mundo 2: os materiais","Cores, plásticos e luz."],'technique-w':["Mundo 3: a técnica","Montar, parafusar, inserir, resistir."],creation:["Mundo 4: a criação","Da impressora à oficina."],compteur:["O contador","Aperte +1 no alto da página a cada impressão bem-sucedida. Estes troféus chegam sozinhos."],secrets:["Os segredos","Uma pista e só. O nome aparece quando você ganha a conquista."]},
+b:{
+benchy:["Primeira impressão","Benchy ou não, sua máquina fez o primeiro objeto. Guarde: daqui a um ano, você vai rir dos defeitos.",["Carregue um PLA, o filamento mais fácil para começar","Escolha um modelo pronto para imprimir, como o barquinho Benchy","Fatie com o perfil da sua impressora","Acompanhe as primeiras camadas","Deixe a mesa esfriar e solte a peça"]],
+filament:["Primeira troca de filamento","Sai um carretel, entra outro. Parece bobo, e você ainda vai fazer isso centenas de vezes.",["Inicie a retirada pela tela, para o bico aquecer","Puxe o filamento antigo e prenda a ponta no carretel","Corte o novo em diagonal e insira","Purgue até a cor sair limpa"]],
+couche:["Primeira camada perfeita","Lisa, uniforme, bem grudada. Tudo o que fica de pé começa aqui.",["Lave a mesa com água quente e detergente","Rode o nivelamento automático","Imprima um quadrado grande de uma só camada","Confira: sem vãos entre as linhas, sem rebarbas"]],
+spaghetti:["Primeira falha","Um prato de espaguete de plástico, servido frio. Acontece com todo mundo, e é quando mais se aprende.",["Pare a impressão assim que notar o desastre","Tire uma foto, os outros vão rir","Procure a causa: aderência, suportes, filamento úmido?","Mude um único ajuste e tente de novo"]],
+supports:["Primeiros suportes","Você imprimiu sobre o vazio e tirou os andaimes sem quebrar a peça.",["Escolha um modelo com inclinação acima de 45°","Ative os suportes, em árvore por exemplo","Veja a prévia camada por camada","Retire com a mão ou com alicate, com cuidado"]],
+lissage:["Primeiro alisamento","O bico passa de novo na última camada, como um ferro na camisa. O topo vira quase um espelho.",["Pegue uma peça com o topo bem plano","Ative o alisamento (ironing) das superfícies superiores","Imprima a mesma peça sem alisamento","Compare as duas com uma luz bem de lado"]],
+buse:["Primeiro bico 0.2 ou 0.8","Adeus, 0.4 de fábrica. Com o 0.2 você busca detalhe, com o 0.8 você busca velocidade.",["Escolha: 0.2 para uma miniatura, 0.8 para um vaso grande","Troque o bico seguindo o guia da sua impressora","Informe o novo diâmetro na máquina e no fatiador","Refaça as calibrações e imprima","Com o 0.2, evite filamentos com carga: eles entopem"]],
+bouchon:["Primeiro bico desentupido","Não saía mais nada. Você manteve a calma e o filamento voltou a correr.",["Note os sinais: extrusora estalando, linhas faltando","Aqueça o bico na temperatura do último filamento usado","Tente a extração a frio (cold pull) ou a agulha de limpeza","Extrude alguns centímetros para confirmar","Cuidado com os dedos: o bico passa de 200 °C"]],
+multi:["Primeira impressão multicolorida","Várias cores, uma só peça, nenhum pincel. E uma pequena montanha de purga ao lado.",["Carregue pelo menos duas cores no AMS, CFS ou equivalente","Pinte o modelo no fatiador, ou use um já colorido","Confira a quantidade de purga prevista","Imprima e admire as transições"]],
+petg:["Primeiro PETG","Mais resistente que o PLA e mais à vontade no sol. Solta uns fiozinhos, mas você o domou.",["Seque o carretel se ele ficou exposto ao ar","Use uma mesa texturizada: o PETG gruda demais na lisa","Selecione o perfil de PETG","Imprima algo útil, como um gancho"]],
+tpu:["Primeiro TPU","Dobra, quica, volta ao lugar. Sua impressora também faz peças macias.",["Veja por onde sua impressora aceita TPU: muitas vezes, o carretel externo","Seque bem, ele absorve umidade","Vá mais devagar e use o perfil de TPU","Imprima uma capinha, um pezinho ou uma vedação","Aperte a peça: ela deve voltar à forma"]],
+technique:["Primeiro filamento técnico","ABS, ASA, nylon ou com fibra de carbono: agora você brinca com material de gente grande.",["Escolha o material pelo uso: calor, sol ou rigidez","Use um bico de aço endurecido se o filamento tiver fibras","Feche a câmara e deixe aquecer","Ventile o ambiente em que você imprime","Deixe esfriar devagar antes de abrir"]],
+sec:["Primeiro filamento seco","Chega de estalos e de fios por toda parte. O inimigo era a água, desde o começo.",["Note os sinais: barulho de fritura, fios, superfície áspera","Leia a temperatura de secagem no carretel","Seque por várias horas em um secador adequado","Guarde em caixa fechada com sílica"]],
+lumiere:["Primeira impressão iluminada","Apagada, uma placa cinza. Com luz por trás, surge uma imagem. Sucesso garantido.",["Escolha uma litofania, uma cúpula ou uma luz noturna","Use um filamento branco ou translúcido","Para uma litofania: na vertical, preenchimento 100%, camadas finas","Coloque um LED atrás, nunca uma lâmpada que esquenta"]],
+kilo:["Primeiro quilo usado","Mil gramas de plástico pelo bico. Você não está mais só de visita.",["Termine 250 g de filamento","Chegue a 500 g","Chegue a 750 g","Chegue a 1 kg, somando todos os filamentos"]],
+inserts:["Primeiros insertos","Latão dentro do plástico: suas peças parafusam e desparafusam sem gastar.",["Compre insertos roscados a quente, M3 para começar","Use o diâmetro de furo indicado pelo fabricante","Adicione paredes em volta do furo","Coloque o inserto com o ferro de solda, bem reto, sem forçar","Deixe esfriar e parafuse"]],
+marathon:["Primeira impressão de mais de 24 h","Ela rodou a noite toda e você (quase) dormiu. Um dia inteiro sem uma camada fora do lugar.",["Confira se ainda há filamento suficiente","Limpe a mesa e cuide da aderência","Confira a primeira camada antes de se afastar","Fique de olho, de perto ou pela câmera","Retire a peça depois de mais de 24 h"]],
+articule:["Primeira peça articulada","Impressa de uma vez só e, mesmo assim, se mexe. O dragão agora reina na mesa.",["Escolha um modelo “print in place”","Não adicione suportes","Confira se a primeira camada não está esmagada","Solte a frio e destrave cada junta com cuidado"]],
+filetage:["Primeira rosca impressa","Entra, segura, sai. Alguns décimos de folga, e nisso está toda a arte.",["Imprima uma porca e um parafuso grandes","Deixe o eixo da rosca na vertical","Preveja uma folga de 0,2 a 0,4 mm","Rosqueie com a mão até o fim"]],
+aimant:["Primeiro ímã escondido","A impressão pausa, você coloca o ímã, ela continua. Ninguém vai saber como ele entrou ali.",["Preveja um encaixe um pouco maior que o ímã","Adicione uma pausa logo antes da camada que o cobre","Confira a polaridade, duas vezes","Cole o ímã: ele não pode sobrar nem pular no bico","Retome e deixe a peça se fechar"]],
+bibuse:["Primeira impressão com dois bicos","Dois bicos, um só objeto e bem menos purga. Uma dança ajustada ao milímetro.",["Carregue um filamento diferente em cada bico","Calibre o deslocamento entre os dois","Atribua cada cor ou material ao seu bico no fatiador","Imprima e confira se as bordas se alinham"]],
+interface:["Primeiros suportes em outro material","O suporte sai com um gesto e a superfície fica limpa. Não dá mais para voltar atrás.",["Escolha uma dupla que não gruda: PLA e PETG, ou um filamento próprio para suporte","Use esse material só na interface dos suportes","Ajuste a distância da interface para 0","Imprima e solte o suporte inteiro"]],
+debit:["Primeira calibração de fluxo","Nem demais, nem de menos. Você parou de acreditar nos valores padrão.",["Escolha um filamento seco","Rode o teste de fluxo do seu fatiador","Encontre a amostra mais lisa","Salve o valor em um perfil só seu"]],
+modele:["Primeiro modelo próprio","Ele só existia na sua cabeça. Agora está em cima da mesa.",["Escolha um programa: Tinkercad, Fusion, FreeCAD, Blender…","Meça um objeto real com o paquímetro","Desenhe uma peça simples e útil","Imprima, corrija as medidas, imprima de novo"]],
+partage:["Primeiro modelo compartilhado","Em algum lugar, alguém que você não conhece imprime a sua ideia. Essa é a beleza da coisa.",["Tire boas fotos da peça impressa","Escreva uma descrição com os ajustes recomendados","Escolha uma licença","Publique no MakerWorld, no Printables ou em outro site"]],
+reparation:["Primeiro conserto","Um botão, uma dobradiça, um clipe que ninguém vende. O objeto ganha mais dez anos.",["Ache um objeto quebrado em casa","Meça a peça, ou procure o modelo na internet","Escolha um material adequado ao uso","Monte a peça e confira se ela aguenta"]],
+cadeau:["Primeiro presente impresso","“Foi você que fez?” Quase. Mas pode dizer que sim.",["Pense em uma ideia para uma pessoa específica","Personalize: nome, cor, uma piada interna","Capriche no acabamento","Entregue o presente"]],
+bronze:["Troféu de bronze","Uma impressão no contador. Era preciso começar."],
+argent:["Troféu de prata","Dez impressões bem-sucedidas. A mesa nem tem mais tempo de esfriar."],
+or:["Troféu de ouro","Cem impressões bem-sucedidas. Você vai precisar de uma prateleira, e vai imprimi-la."],
+zero:["No último grama","O carretel acabou junto com a impressão. Puro talento, claro. Sorte? Nenhuma.",null,"Use o último pedaço de filamento bem na hora em que a peça termina."],
+miroir:["O ciclo se fecha","Sua impressora fez uma peça para a sua impressora.",null,"Uma impressora que cuida de si mesma."],
+toc:["Toc toc toc","Não se bate no vidro durante a impressão. Mas ela não guarda mágoa.",null,"Tem alguém aí? Bata dez vezes no vidro."]}}};
+const U={
+fr:{loc:'fr-FR',lead:"Chaque première fois en impression 3D a son badge. Coche les étapes : il s'imprime couche par couche.",all:'Tous',todo:'À gagner',won:'Gagnés',cnt:'Impressions réussies :',minus:'Retirer une impression',plus:'Ajouter une impression',lang:'Langue',tools:'Filtres et compteur',scene:"L'imprimante",
+game:'Ta partie',info:"Ta progression reste dans ce navigateur, sans compte. Exporte-la de temps en temps : si tu vides les données du navigateur, elle disparaît.",exp:'Exporter ma partie',imp:'Importer une partie',rst:'Recommencer à zéro',yes:'Oui',no:'Annuler',legal:"Projet de passionné, sans lien avec les fabricants d'imprimantes cités.",
+on:'Activer le son',off:'Couper le son',lv:'Niv.',go:'Commencer :',cont:'Continuer :',fin:'Tous les badges à étapes sont gagnés !',of:'sur',st:'étapes',ok:'Gagné',sec:'Secret',secb:'Badge secret',e1:"Aucun badge gagné ici pour l'instant.",e2:'Tout est gagné ici !',
+need:'Matériel :',dual:'double buse',mats:'plusieurs matières',win:'Badge gagné !',got:'Obtenu le',clue:"L'indice",steps:'Les étapes',goal:"L'objectif",goalt:(c,n)=>`${c>1?c+' impressions réussies':'Une impression réussie'} au compteur. Tu en es à ${n}.`,badge:'Le badge',undo:'Annuler ce badge',done:'Déjà fait, tout cocher',did:"Je l'ai fait",close:'Fermer',
+nosave:"Ce navigateur refuse d'enregistrer. Exporte ta partie avant de fermer la page.",wipe:'Effacer tous tes badges ?',newg:'Nouvelle partie. À toi de jouer.',bad:"Ce fichier n'est pas une partie Layerz Up.",repl:n=>`Remplacer ta partie par ce fichier (badges gagnés : ${n}) ?`,impd:'Partie importée.',noexp:"L'export n'est pas disponible dans cet aperçu.",expd:'Partie exportée.',expx:"L'export a été annulé.",
+dif:['','Facile','Moyen','Costaud'],rk:['Apprenti','Bricoleur','Opérateur','Maker','Artisan','Expert','Maître des couches','Légende']},
+en:{loc:'en-GB',lead:"Every first in 3D printing has its badge. Tick off the steps and watch it print, layer by layer.",all:'All',todo:'To earn',won:'Earned',cnt:'Successful prints:',minus:'Remove one print',plus:'Add one print',lang:'Language',tools:'Filters and counter',scene:'The printer',
+game:'Your game',info:"Your progress stays in this browser, with no account. Export it now and then: if you clear your browser data, it is gone.",exp:'Export my game',imp:'Import a game',rst:'Start over',yes:'Yes',no:'Cancel',legal:'A fan project, not affiliated with the printer makers mentioned.',
+on:'Turn sound on',off:'Turn sound off',lv:'Lv.',go:'Start:',cont:'Continue:',fin:'You earned every badge that has steps!',of:'of',st:'steps',ok:'Earned',sec:'Secret',secb:'Secret badge',e1:'No badge earned here yet.',e2:'Everything here is earned!',
+need:'Needs:',dual:'dual nozzle',mats:'several materials',win:'Badge earned!',got:'Earned on',clue:'The clue',steps:'The steps',goal:'The goal',goalt:(c,n)=>`${c>1?c+' successful prints':'One successful print'} on the counter. You are at ${n}.`,badge:'The badge',undo:'Undo this badge',done:'Already done, tick all',did:'I did it',close:'Close',
+nosave:'This browser refuses to save. Export your game before closing the page.',wipe:'Erase all your badges?',newg:'New game. Your turn.',bad:'This file is not a Layerz Up game.',repl:n=>`Replace your game with this file (badges earned: ${n})?`,impd:'Game imported.',noexp:'Export is not available in this preview.',expd:'Game exported.',expx:'The export was cancelled.',
+dif:['','Easy','Medium','Tough'],rk:['Apprentice','Tinkerer','Operator','Maker','Craftsman','Expert','Layer master','Legend']},
+pt:{loc:'pt-BR',lead:"Cada primeira vez na impressão 3D tem sua conquista. Marque as etapas e veja o desenho ser impresso, camada por camada.",all:'Todas',todo:'A ganhar',won:'Ganhas',cnt:'Impressões bem-sucedidas:',minus:'Remover uma impressão',plus:'Adicionar uma impressão',lang:'Idioma',tools:'Filtros e contador',scene:'A impressora',
+game:'Seu jogo',info:'Seu progresso fica neste navegador, sem conta. Exporte de vez em quando: se você limpar os dados do navegador, ele some.',exp:'Exportar meu jogo',imp:'Importar um jogo',rst:'Recomeçar do zero',yes:'Sim',no:'Cancelar',legal:'Projeto de fã, sem ligação com os fabricantes de impressoras citados.',
+on:'Ativar o som',off:'Desativar o som',lv:'Nv.',go:'Começar:',cont:'Continuar:',fin:'Você ganhou todas as conquistas com etapas!',of:'de',st:'etapas',ok:'Ganha',sec:'Secreta',secb:'Conquista secreta',e1:'Nenhuma conquista ganha aqui ainda.',e2:'Tudo ganho aqui!',
+need:'Requer:',dual:'dois bicos',mats:'vários materiais',win:'Conquista ganha!',got:'Ganha em',clue:'A pista',steps:'As etapas',goal:'O objetivo',goalt:(c,n)=>`${c>1?c+' impressões bem-sucedidas':'Uma impressão bem-sucedida'} no contador. Você está em ${n}.`,badge:'A conquista',undo:'Desfazer esta conquista',done:'Já fiz, marcar tudo',did:'Eu fiz',close:'Fechar',
+nosave:'Este navegador não permite salvar. Exporte seu jogo antes de fechar a página.',wipe:'Apagar todas as suas conquistas?',newg:'Novo jogo. É a sua vez.',bad:'Este arquivo não é um jogo do Layerz Up.',repl:n=>`Substituir seu jogo por este arquivo (conquistas ganhas: ${n})?`,impd:'Jogo importado.',noexp:'A exportação não está disponível nesta prévia.',expd:'Jogo exportado.',expx:'A exportação foi cancelada.',
+dif:['','Fácil','Médio','Difícil'],rk:['Aprendiz','Curioso','Operador','Maker','Artesão','Especialista','Mestre das camadas','Lenda']}};
+const nb=t=>t.replace(/ ([:;?!»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/ (\d+)$/,'\u00a0$1');
+for(const b of ALL)b.tx={fr:{t:nb(b.t),d:nb(b.d),s:b.s?.map(nb),x:b.x&&nb(b.x)}};
+for(const w of W)w.tx={fr:[nb(w.n),nb(w.d)]};
+for(const l of['en','pt']){for(const w of W)w.tx[l]=TR[l].w[w.id];for(const b of ALL){const[t,d,s,x]=TR[l].b[b.id];b.tx[l]={t,d,s,x}}}
+for(const k in U.fr)if(typeof U.fr[k]==='string')U.fr[k]=nb(U.fr[k]);
+const LK='layerup.lang';let lg='en';
+{let v=null;try{v=localStorage.getItem(LK)}catch{}const nav=(navigator.languages||[navigator.language]).map(x=>String(x).slice(0,2)).find(x=>U[x]);lg=U[v]?v:nav||'en'}
+let L=U[lg];const X=b=>b.tx[lg];
+const by=Object.fromEntries(ALL.map(b=>[b.id,b]));
+const XP=[0,100,200,400],PER=500;
+const KEY='layerup.v1';
+const fresh=()=>({v:1,steps:{},done:{},prints:0,last:'',snd:true});
+function clean(o){const s=fresh();if(!o||typeof o!=='object'||o.v!==1)return null;
+ for(const b of ALL){const a=o.steps?.[b.id];if(b.s&&Array.isArray(a))s.steps[b.id]=[...new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<b.s.length))];
+  const d=o.done?.[b.id];if(/^\d{4}-\d\d-\d\d$/.test(d))s.done[b.id]=d}
+ if(Number.isInteger(o.prints)&&o.prints>=0)s.prints=Math.min(o.prints,99999);
+ if(by[o.last])s.last=o.last;s.snd=o.snd!==false;return s}
+let S=fresh(),F='all',cur=null,taps=0,okStore=true;
+try{S=clean(JSON.parse(localStorage.getItem(KEY)))||S}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));okStore=true}catch{okStore=false;$('msg').textContent=L.nosave}};
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const frDate=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString(L.loc,{day:'numeric',month:'long',year:'numeric'})};
+const part=b=>S.done[b.id]?1:b.c?Math.min(S.prints/b.c,1):b.s?(S.steps[b.id]||[]).length/b.s.length:0;
+const blocks=(b,f)=>b.p.split(' ').map(r=>{const[x,y,w,h]=[...r.slice(1)].map(c=>parseInt(c,36));return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f||PAL[r[0]]}"/>`}).join('');
+let uid=0;
+const print=(b,f)=>{const h=Math.round(16*f),i='c'+uid++;return`<g opacity=".2">${blocks(b,PAL.k)}</g><clipPath id="${i}"><rect x="0" y="${16-h}" width="16" height="${h}"/></clipPath><g clip-path="url(#${i})">${blocks(b)}</g>`};
+const QM='<g fill="#4b2a78"><rect x="5" y="3" width="6" height="2"/><rect x="9" y="5" width="2" height="3"/><rect x="7" y="8" width="3" height="2"/><rect x="7" y="12" width="2" height="2"/></g>';
+const hid=b=>b.x&&!S.done[b.id];
+// Médaille : octogone en pixels, contour selon la difficulté, dessin révélé de bas en haut.
+const medal=(b,f=part(b))=>{const o=['','#c9793f','#8d95ad','#f0a800'][b.l],bg=S.done[b.id]?b.w.m||b.w.c:'#eceaf4';
+ return`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${PAL.k}" d="M6 0h12v1h2v1h1v1h1v1h1v2h1v12h-1v2h-1v1h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-1H1v-2H0V6h1V4h1V3h1V2h1V1h2z"/><path fill="${o}" d="M6 1h12v1h2v1h1v1h1v2h1v12h-1v2h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/><path fill="${bg}" d="M7 3h10v1h2v1h1v2h1v10h-1v2h-1v1h-2v1H7v-1H5v-1H4v-2H3V7h1V5h1V4h2z"/><g transform="translate(4.5 4.5) scale(.9375)">${hid(b)?QM:print(b,f)}</g></svg>`};
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+function scene(b){const f=part(b),y=68-Math.round(16*f)*2.5;
+ return`<svg viewBox="0 0 150 112" aria-hidden="true">
+${R(4,16,22,5,'#fff')+R(9,11,12,5,'#fff')+R(124,30,24,5,'#fff')+R(130,25,12,5,'#fff')+R(-500,96,1200,16,'#96592f')+R(-500,96,1200,3,'#c9793f')}
+${R(32,10,86,86,PAL.k)+R(35,13,80,80,'#6d7390')+R(35,13,80,3,'#b9bfd0')+R(35,13,3,80,'#9aa1b8')+R(110,16,5,77,'#525873')}
+${R(42,20,66,58,PAL.k)+R(44,22,62,54,'#3a2560')+R(44,22,62,4,'#fff6c9')+R(44,26,62,10,'#5a3d8c')}
+<g transform="translate(55 28) scale(2.5)">${print(b,f)}</g>
+${R(48,68,54,4,'#ff8a2b')+R(48,72,54,2,'#96592f')}
+${f<1?`${R(44,y-13,62,2,'#b9bfd0')}<g class="nz">${R(68,y-17,14,9,'#fff')+R(68,y-10,14,2,'#e0245e')+R(72,y-8,6,4,PAL.y)+R(74,y-4,2,3,PAL.y)}</g>`:''}
+<path d="M48 48L62 26h5L48 56z" fill="#fff" opacity=".18"/>
+${R(42,82,34,8,PAL.k)+R(44,84,Math.round(30*f),4,PAL.n)+R(98,82,8,8,PAL.r)+R(98,82,8,2,PAL.p)+R(84,84,4,4,PAL.y)+R(90,84,4,4,PAL.b)}
+${R(126,70,4,26,PAL.k)+R(140,70,4,26,PAL.k)+R(130,74,10,18,'#ff8a2b')+R(130,78,10,1,'#c9793f')+R(130,82,10,1,'#c9793f')+R(130,86,10,1,'#c9793f')}
+${R(8,84,18,12,PAL.r)+R(8,84,18,2,PAL.p)+R(11,78,12,6,'#fff')+R(14,80,2,2,PAL.b)+R(18,80,2,2,PAL.b)}
+</svg>`}
+const total=()=>ALL.reduce((a,b)=>a+(S.done[b.id]?XP[b.l]:0),0);
+const nxt=()=>{const l=by[S.last];return l&&!S.done[l.id]&&l.s?l:ALL.find(b=>b.s&&!S.done[b.id])};
+function draw(){uid=0;const x=total(),lv=Math.floor(x/PER)+1,n=nxt(),max=ALL.reduce((a,b)=>a+XP[b.l],0);
+ $('rank').textContent=`${L.lv} ${lv} ${L.rk[Math.min(7,Math.floor(x/max*8))]}`;
+ $('xp').textContent=`${x%PER}/${PER} XP`;$('xpb').style.width=x%PER/PER*100+'%';
+ $('next').textContent=n?`${(S.steps[n.id]||[]).length?L.cont:L.go} ${X(n).t}`:L.fin;$('next').disabled=!n;
+ $('scene').innerHTML=scene(n||by.or);
+ $('cnt').textContent=S.prints;$('minus').disabled=!S.prints;
+ $('snd').textContent=S.snd?L.off:L.on;
+ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===F));
+ $('worlds').innerHTML=W.map(w=>{const got=w.b.filter(b=>S.done[b.id]).length,l=w.b.filter(b=>F==='all'||(F==='done')===!!S.done[b.id]);
+  return`<section class="band" id="${w.id}" ${w.id==='secrets'?'':`style="background:${w.c}"`}><div class="in"><div class="head"><h2>${w.tx[lg][0]}</h2><b>${got} ${L.of} ${w.b.length}</b><p>${w.tx[lg][1]}</p></div>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p class="empty">${F==='done'?L.e1:L.e2}</p>`}</div></section>`}).join('')}
+const state=b=>S.done[b.id]?L.ok:hid(b)?L.sec:b.c?`${Math.min(S.prints,b.c)} ${L.of} ${b.c}`:`${(S.steps[b.id]||[]).length} ${L.of} ${b.s.length} ${L.st}`;
+const card=b=>`<button class="card ${S.done[b.id]?'ok':''}" data-b="${b.id}">${medal(b)}<span>${hid(b)?L.secb:X(b).t}</span><small>${state(b)}</small></button>`;
+function open(id,pop){cur=by[id];const b=cur,ok=S.done[id],h=hid(b),st=S.steps[id]||[],D=$('dlg');D.style.setProperty('--c',b.w.c);
+ D.innerHTML=`<div class="top"><div id="dm">${medal(b)}</div><div><h2 id="dt">${h?L.secb:X(b).t}</h2><p>${L.dif[b.l]}, ${XP[b.l]} XP${b.k?`<br>${L.need} ${L[b.k]}`:''}</p></div></div><div class="bd">
+${ok?`<p class="win px ${pop?'pop':''}" role="status">${L.win}</p><p>${L.got} ${frDate(ok)}</p>`:''}
+${h?`<h3>${L.clue}</h3><p>${X(b).x}</p>`:b.s?`<h3>${L.steps}</h3><ul class="st">${X(b).s.map((s,i)=>`<li><label><input type="checkbox" id="s${i}" data-i="${i}" ${ok||st.includes(i)?'checked':''} ${ok?'disabled':''}><span>${s}</span></label></li>`).join('')}</ul>`:b.c?`<h3>${L.goal}</h3><p>${L.goalt(b.c,S.prints)}</p>`:''}
+${h?'':`<h3>${L.badge}</h3><p>${X(b).d}</p>`}
+<div class="row">${ok?(b.c?'':`<button id="undo">${L.undo}</button>`):b.s?`<button id="all" class="go">${L.done}</button>`:b.x&&!b.auto?`<button id="all" class="go">${L.did}</button>`:''}<button id="close">${L.close}</button></div></div>`;
+ if(!D.open)D.showModal()}
+let ac;
+function beep(ns){if(!S.snd)return;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();ns.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch{}}
+function party(){beep([523,659,784,1047,784,1047]);const c=$('cf'),k=['#e0245e','#ffd23f','#3c9df0','#3fbf6b','#ff8a2b'];
+ c.innerHTML=Array.from({length:44},(_,i)=>`<i style="left:${Math.random()*100}%;background:${k[i%5]};animation-delay:${(Math.random()*.7).toFixed(2)}s"></i>`).join('');
+ try{c.hidePopover?.();c.showPopover?.()}catch{}clearTimeout(party.t);party.t=setTimeout(()=>{c.innerHTML='';try{c.hidePopover?.()}catch{}},2700)}
+function win(id){if(S.done[id])return;const b=by[id];S.done[id]=today();if(b.s)S.steps[id]=b.s.map((_,i)=>i);save();draw();open(id,true);$('close').focus();party()}
+$('dlg').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;const b=cur,a=new Set(S.steps[b.id]||[]);e.target.checked?a.add(+i):a.delete(+i);S.steps[b.id]=[...a];S.last=b.id;
+ if(a.size===b.s.length)return win(b.id);save();beep([e.target.checked?440+a.size*70:260]);draw();$('dm').innerHTML=medal(b)});
+$('dlg').addEventListener('click',e=>{const t=e.target;if(t===$('dlg')||t.id==='close')$('dlg').close();
+ else if(t.id==='all')win(cur.id);
+ else if(t.id==='undo'){delete S.done[cur.id];delete S.steps[cur.id];save();draw();open(cur.id);$('close').focus()}});
+$('dlg').addEventListener('close',()=>{document.querySelector(`[data-b="${cur?.id}"]`)?.focus({preventScroll:true})});
+$('worlds').addEventListener('click',e=>{const c=e.target.closest('[data-b]');if(c)open(c.dataset.b)});
+$('next').onclick=()=>{const n=nxt();if(n)open(n.id)};
+$('scene').onclick=()=>{beep([180]);if(++taps>=10)win('toc')};
+$('filters').onclick=e=>{const f=e.target.dataset.f;if(f){F=f;draw()}};
+$('plus').onclick=()=>{S.prints++;save();const b=ALL.find(b=>b.c&&S.prints>=b.c&&!S.done[b.id]);if(b)win(b.id);else{beep([660]);draw()}};
+$('minus').onclick=()=>{S.prints=Math.max(0,S.prints-1);for(const b of ALL)if(b.c&&S.prints<b.c)delete S.done[b.id];save();draw()};
+$('snd').onclick=()=>{S.snd=!S.snd;save();draw();beep([523,784])};
+let act=null;const ask=(t,f)=>{act=f;$('askt').textContent=t;$('ask').hidden=false;$('msg').textContent='';$('no').focus()};
+$('no').onclick=()=>{$('ask').hidden=true};
+$('yes').onclick=()=>{$('ask').hidden=true;act?.()};
+$('rst').onclick=()=>ask(L.wipe,()=>{const s=S.snd;S=fresh();S.snd=s;taps=0;save();draw();$('msg').textContent=L.newg});
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let n=null;try{if(f.size<1e6)n=clean(JSON.parse(await f.text()))}catch{}
+ if(!n){$('ask').hidden=true;$('msg').textContent=L.bad;return}
+ ask(L.repl(Object.keys(n.done).length),()=>{S=n;save();draw();if(okStore)$('msg').textContent=L.impd})};
+$('exp').onclick=async()=>{const data=JSON.stringify(S),filename='layerz-up.json';
+ if(window.claude?.use){try{const d=await window.claude.use('downloads');if(!d){$('msg').textContent=L.noexp;return}await d.save({filename,data});$('msg').textContent=L.expd}catch{$('msg').textContent=L.expx}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('msg').textContent=L.expd};
+function setLang(l){lg=l;L=U[l];document.documentElement.lang=L.loc;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);
+ for(const[i,k]of[['minus','minus'],['plus','plus'],['tools','tools'],['scene','scene'],['langs','lang']])$(i).setAttribute('aria-label',L[k]);
+ document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('ask').hidden=true;$('msg').textContent='';draw()}
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(l){try{localStorage.setItem(LK,l)}catch{}setLang(l)}};
+setLang(lg);
+}
+</script></body></html>
