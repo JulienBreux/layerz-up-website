@@ -46,13 +46,13 @@ Layerz Up is a small retro game for makers. Every "first" in 3D printing earns a
 
 ### The screen
 
-1. **Header:** language menu in the top right corner, level with the title (codes only on narrow screens), level and XP, button to the next badge, pixel printer. The printer prints the current badge layer by layer, following the ticked steps.
+1. **Header:** language menu in the top right corner, level with the title (codes only on narrow screens), level and XP, button to the next badge, pixel printer. The printer prints the current badge layer by layer, following the ticked steps. Clouds drift slowly behind the scene, and stay still when the system asks for reduced motion.
 2. **Toolbar:** filters (all, to earn, earned) and print counter.
 3. **Worlds:** one colour band per world, with its grid of badges.
 4. **Badge sheet:** drawing, difficulty, equipment needed, steps, description.
 5. **Footer:** export, import, sound, reset, copyright with a GitHub link.
 
-**Easter egg:** three clicks on the orange spool in the header, or typing "spaghetti" on the keyboard, make the print go wrong for five seconds. It earns no badge. Do not confuse it with the secret badge `toc`, which takes ten clicks on the rest of the scene.
+**Easter egg:** each click on the spool in the header heats it, from green to yellow, orange, red, then black. On the fourth click it explodes and the print turns into spaghetti for five seconds. A spool left alone for four seconds cools down. Typing "spaghetti" on the keyboard triggers the explosion directly. It earns no badge. Do not confuse it with the secret badge `toc`, which takes ten clicks on the rest of the scene.
 
 Earning a badge triggers confetti and an 8-bit sound, which can be turned off.
 

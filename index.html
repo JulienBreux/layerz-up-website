@@ -27,6 +27,14 @@ button.go{background:#ffd23f}
 .in{max-width:1180px;margin:auto}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #hero{background:#79c7f7;padding-bottom:0;position:relative;overflow:hidden}
+#sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#sky i{position:absolute;left:0;top:var(--y);width:var(--w);aspect-ratio:22/10;background:linear-gradient(#fff,#fff) 50% 0/55% 50% no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 50% no-repeat;opacity:var(--o,1);transform:translateX(var(--x));animation:drift var(--t) linear var(--d) infinite}
+#sky i:nth-child(1){--w:84px;--y:20%;--x:54vw;--t:75s;--d:-44s}
+#sky i:nth-child(2){--w:92px;--y:36%;--x:88vw;--t:62s;--d:-55s}
+#sky i:nth-child(3){--w:52px;--y:8%;--x:72vw;--t:120s;--d:-88s;--o:.6}
+#sky i:nth-child(4){--w:44px;--y:50%;--x:48vw;--t:135s;--d:-66s;--o:.6}
+#sky i:nth-child(5){--w:60px;--y:62%;--x:10vw;--t:105s;--d:-14s;--o:.6}
+@keyframes drift{from{transform:translateX(-100px)}to{transform:translateX(100vw)}}
 #langs{position:absolute;top:0;right:0;z-index:1;appearance:none;font:700 16px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%2324163c' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E") no-repeat right 12px center/14px 8px;border:3px solid var(--ink);border-radius:0;box-shadow:0 4px 0 var(--ink);padding:8px 38px 8px 12px;min-height:46px;cursor:pointer}
 #hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
 #hero .txt{padding-bottom:clamp(56px,7.5vw,92px);display:grid;gap:20px;align-self:start}
@@ -68,16 +76,20 @@ dialog::backdrop{background:#24163ccc}
 @keyframes head{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
 @keyframes noodle{from{visibility:hidden}}
 @keyframes hop{50%{transform:translateY(-5px)}}
-.nd rect{animation:noodle .01s both}.oops{animation:hop .3s steps(2) infinite}
+.nd rect{animation:noodle .01s both}.bm{visibility:hidden;animation:bm .13s}.db{animation:fly .8s steps(9) both}.quake{animation:quake .45s steps(6)}
+@keyframes bm{from,to{visibility:visible}}
+@keyframes fly{99%{visibility:visible}to{transform:translate(var(--x),var(--y));visibility:hidden}}
+@keyframes quake{20%{transform:translate(-6px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,3px)}}
+.oops{animation:hop .3s steps(2) infinite}
 .nz{animation:head 2.4s steps(14) infinite}
 .cf{position:fixed;inset:0;margin:0;padding:0;border:0;background:none;width:auto;height:auto;max-width:none;max-height:none;overflow:hidden;pointer-events:none;box-shadow:none}
 .cf i{position:absolute;top:-14px;width:12px;height:12px;animation:fall 1.8s steps(18) forwards}
 @keyframes fall{to{top:104%}}
 [hidden]{display:none!important}
 @media(max-width:640px){#scene{margin-top:0}h1{font-size:min(44px,calc((100vw - 130px)/9))}h1 small{margin-top:14px}#hero .in{grid-template-columns:minmax(0,1fr)}#hero .txt{padding-bottom:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding-inline:6px}.card svg{width:80px;height:80px}.top h2{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf,.db{display:none}}
 </style></head><body>
-<header id="hero" class="band"><div class="in"><select id="langs"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="pt" lang="pt-BR">Português</option></select>
+<header id="hero" class="band"><div id="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="in"><select id="langs"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="pt" lang="pt-BR">Português</option></select>
 <div class="txt"><h1>Layerz Up <small>by Julien Breux</small></h1>
 <p data-i="lead">Chaque première fois en impression 3D a son badge. Coche les étapes&nbsp;: il s'imprime couche par couche.</p>
 <div><div class="lv px"><span id="rank"></span><span id="xp"></span></div><div class="bar"><i id="xpb"></i></div></div>
@@ -270,16 +282,26 @@ const hid=b=>b.x&&!S.done[b.id];
 const medal=(b,f=part(b))=>{const o=['','#c9793f','#8d95ad','#f0a800'][b.l],bg=S.done[b.id]?b.w.m||b.w.c:'#eceaf4';
  return`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${PAL.k}" d="M6 0h12v1h2v1h1v1h1v1h1v2h1v12h-1v2h-1v1h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-1H1v-2H0V6h1V4h1V3h1V2h1V1h2z"/><path fill="${o}" d="M6 1h12v1h2v1h1v1h1v2h1v12h-1v2h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/><path fill="${bg}" d="M7 3h10v1h2v1h1v2h1v10h-1v2h-1v1h-2v1H7v-1H5v-1H4v-2H3V7h1V5h1V4h2z"/><g transform="translate(4.5 4.5) scale(.9375)">${hid(b)?QM:print(b,f)}</g></svg>`};
 const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-// Easter egg: three clicks on the spool, or "spaghetti" on the keyboard, and the print goes wrong.
-let egg=0,spool=0,typed='';
+// Easter egg: each click heats the spool (green, yellow, orange, red, black). The fourth one, or "spaghetti"
+// on the keyboard, blows it up and the print goes wrong. An abandoned spool cools down after four seconds.
+let egg=0,spool=0,typed='',cool;
+const HEAT=[['#3fbf6b','#2a8f4d'],['#ffd23f','#d9a400'],['#ff8a2b','#c9793f'],['#e0245e','#9c1440'],['#24163c','#4a3a6b']];
+const blob=(r,f)=>R(135-r,82-r/2,2*r,r,f)+R(135-r/2,82-r,r,2*r,f)+R(135-r*.75,82-r*.75,r*1.5,r*1.5,f);
+const reel=()=>{const[a,b]=HEAT[spool];return`<g data-egg>${R(126,70,4,26,PAL.k)+R(140,70,4,26,PAL.k)+R(130,74,10,18,a)+R(130,78,10,1,b)+R(130,82,10,1,b)+R(130,86,10,1,b)}</g>`};
+const boom=()=>`${R(120,94,30,2,PAL.k)+R(126,88,4,8,PAL.k)+R(140,91,4,5,PAL.k)+R(131,92,7,3,'#4a3a6b')}
+${[blob(8,'#fff'),blob(18,PAL.y)+blob(9,'#fff'),blob(26,PAL.o)+blob(17,PAL.y)+blob(7,'#fff'),blob(30,PAL.r)+blob(22,PAL.o)+blob(10,PAL.y),blob(22,PAL.G)+blob(12,PAL.g)].map((g,i)=>`<g class="bm" style="animation-delay:${i*.11}s">${g}</g>`).join('')}
+${Array.from({length:18},(_,i)=>{const a=i/18*6.283,d=30+Math.random()*34;return`<rect class="db" x="134" y="80" width="4" height="4" fill="${[PAL.y,PAL.o,PAL.r,PAL.k][i%4]}" style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d-8)}px"/>`}).join('')}`;
 function noodles(){let o='';for(let n=0;n<9;n++){let x=74,y=52,dx=n%2?2:-2;for(let i=0;i<46;i++){
   if(Math.random()<.22)dx=-dx;const flat=Math.random()<.62;if(flat)x+=dx;else y+=2;
   if(y>94){y=94;x+=dx}x=Math.max(30,Math.min(122,x));
   o+=`<rect x="${x}" y="${y}" width="2" height="2" fill="${n%3?PAL.y:PAL.o}" style="animation-delay:${(n*.12+i*.03).toFixed(2)}s"/>`}}return`<g class="nd">${o}</g>`}
-function spaghetti(){if(egg)return;egg=1;spool=0;draw();beep([440,415,392,370,349,330,311,294]);setTimeout(()=>{egg=0;draw()},5000)}
+function blast(){if(!S.snd||!ac)return;try{const n=ac.sampleRate*.6,f=ac.createBuffer(1,n,ac.sampleRate),d=f.getChannelData(0);let v=0;for(let i=0;i<n;i++){if(i%24===0)v=Math.random()*2-1;d[i]=v*(1-i/n)**2*.18}const o=ac.createBufferSource();o.buffer=f;o.connect(ac.destination);o.start()}catch{}}
+function heat(){clearTimeout(cool);spool++;draw();beep([240+spool*110]);
+ if(spool<4)cool=setTimeout(()=>{spool=0;draw()},4000);else{egg=2;setTimeout(()=>{egg=0;spaghetti()},450)}}
+function spaghetti(){if(egg)return;clearTimeout(cool);egg=1;spool=0;draw();blast();beep([440,415,392,370,349,330,311,294]);setTimeout(()=>{egg=0;draw()},5000)}
 function scene(b){const f=part(b),y=68-Math.round(16*f)*2.5;
- return`<svg viewBox="0 0 150 112" aria-hidden="true">
-${R(4,16,22,5,'#fff')+R(9,11,12,5,'#fff')+R(124,30,24,5,'#fff')+R(130,25,12,5,'#fff')+R(-500,96,1200,16,'#96592f')+R(-500,96,1200,3,'#c9793f')}
+ return`<svg viewBox="0 0 150 112" aria-hidden="true" class="${egg===1?'quake':''}">
+${R(-500,96,1200,16,'#96592f')+R(-500,96,1200,3,'#c9793f')}
 ${R(32,10,86,86,PAL.k)+R(35,13,80,80,'#6d7390')+R(35,13,80,3,'#b9bfd0')+R(35,13,3,80,'#9aa1b8')+R(110,16,5,77,'#525873')}
 ${R(42,20,66,58,PAL.k)+R(44,22,62,54,'#3a2560')+R(44,22,62,4,'#fff6c9')+R(44,26,62,10,'#5a3d8c')}
 <g transform="translate(55 28) scale(2.5)">${print(b,f)}</g>
@@ -287,9 +309,9 @@ ${R(48,68,54,4,'#ff8a2b')+R(48,72,54,2,'#96592f')}
 ${f<1?`${R(44,y-13,62,2,'#b9bfd0')}<g class="nz">${R(68,y-17,14,9,'#fff')+R(68,y-10,14,2,'#e0245e')+R(72,y-8,6,4,PAL.y)+R(74,y-4,2,3,PAL.y)}</g>`:''}
 <path d="M48 48L62 26h5L48 56z" fill="#fff" opacity=".18"/>
 ${R(42,82,34,8,PAL.k)+R(44,84,Math.round(30*f),4,PAL.n)+R(98,82,8,8,PAL.r)+R(98,82,8,2,PAL.p)+R(84,84,4,4,PAL.y)+R(90,84,4,4,PAL.b)}
-<g data-egg>${R(126,70,4,26,PAL.k)+R(140,70,4,26,PAL.k)+R(130,74,10,18,'#ff8a2b')+R(130,78,10,1,'#c9793f')+R(130,82,10,1,'#c9793f')+R(130,86,10,1,'#c9793f')}</g>
-<g class="${egg?'oops':''}">${R(8,84,18,12,PAL.r)+R(8,84,18,2,PAL.p)+R(11,78,12,6,'#fff')+R(14,80,2,2,egg?PAL.r:PAL.b)+R(18,80,2,2,egg?PAL.r:PAL.b)}</g>
-${egg?noodles()+`${R(2,60,34,13,PAL.k)+R(3,61,32,11,'#fff')+R(15,73,4,3,PAL.k)}<text x="19" y="69" text-anchor="middle" font-size="5" font-family="'Press Start 2P',monospace" fill="${PAL.k}">${L.oops}</text>`:''}
+${egg===1?boom():reel()}
+<g class="${egg===1?'oops':''}">${R(8,84,18,12,PAL.r)+R(8,84,18,2,PAL.p)+R(11,78,12,6,'#fff')+R(14,80,2,2,egg?PAL.r:PAL.b)+R(18,80,2,2,egg?PAL.r:PAL.b)}</g>
+${egg===1?noodles()+`${R(2,60,34,13,PAL.k)+R(3,61,32,11,'#fff')+R(15,73,4,3,PAL.k)}<text x="19" y="69" text-anchor="middle" font-size="5" font-family="'Press Start 2P',monospace" fill="${PAL.k}">${L.oops}</text>`:''}
 </svg>`}
 const total=()=>ALL.reduce((a,b)=>a+(S.done[b.id]?XP[b.l]:0),0);
 const nxt=()=>{const l=by[S.last];return l&&!S.done[l.id]&&l.s?l:ALL.find(b=>b.s&&!S.done[b.id])};
@@ -326,7 +348,7 @@ $('dlg').addEventListener('click',e=>{const t=e.target;if(t===$('dlg')||t.id==='
 $('dlg').addEventListener('close',()=>{document.querySelector(`[data-b="${cur?.id}"]`)?.focus({preventScroll:true})});
 $('worlds').addEventListener('click',e=>{const c=e.target.closest('[data-b]');if(c)open(c.dataset.b)});
 $('next').onclick=()=>{const n=nxt();if(n)open(n.id)};
-$('scene').onclick=e=>{if(egg)return;if(e.target.closest('[data-egg]')){beep([300+spool*120]);if(++spool>=3)spaghetti();return}beep([180]);if(++taps>=10)win('toc')};
+$('scene').onclick=e=>{if(egg)return;if(e.target.closest('[data-egg]')){heat();return}beep([180]);if(++taps>=10)win('toc')};
 addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-9);if(typed==='spaghetti'){typed='';spaghetti()}});
 $('filters').onclick=e=>{const f=e.target.dataset.f;if(f){F=f;draw()}};
 $('plus').onclick=()=>{S.prints++;save();const b=ALL.find(b=>b.c&&S.prints>=b.c&&!S.done[b.id]);if(b)win(b.id);else{beep([660]);draw()}};
