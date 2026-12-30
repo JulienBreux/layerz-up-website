@@ -12,6 +12,8 @@ npx http-server .
 
 ## Edit it
 
+Start with the [specification](SPEC.md): decisions, badges, data formats and rules.
+
 Everything is in `index.html`:
 
 - `W`: worlds, badges, steps and pixel sprites, with the French text
