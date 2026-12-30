@@ -51,6 +51,8 @@ Layerz Up est un petit jeu rétro pour les makers. Chaque « première fois » e
 4. **Fiche d'un badge :** dessin, difficulté, matériel nécessaire, étapes, description.
 5. **Pied de page :** export, import, son, remise à zéro, copyright avec lien GitHub.
 
+**Easter egg :** trois clics sur la bobine orange de l'en-tête, ou le mot « spaghetti » tapé au clavier, font dérailler l'impression pendant cinq secondes. Il ne rapporte aucun badge. À ne pas confondre avec le badge secret `toc`, qui demande dix clics sur le reste de la scène.
+
 Gagner un badge déclenche des confettis et un son 8-bit, que l'on peut couper.
 
 ## 4. Les 33 badges
