@@ -17,7 +17,7 @@ Layerz Up is a small retro game for makers. Every "first" in 3D printing earns a
 | Name | Layerz Up | A pun on "level up" and "layer". Intended domain: `layerzup.com` |
 | Accounts | None in version 1 | No server to pay for, no personal data to manage |
 | Saved games | In the browser, with file export and import | Follows from having no accounts |
-| Hosting | GitHub Pages, `main` branch, root folder | Free, with code and site in one place |
+| Hosting | GitHub Pages, deployed from `main` by the `deploy.yml` GitHub Action | Free, with code and site in one place |
 | Stack | Plain HTML, CSS and JavaScript, no build step | Easy to read, change and publish |
 | Fonts | Served by the site | Visitors never go through a third party |
 | Site languages | English, French, Brazilian Portuguese | Reach more makers |
@@ -46,7 +46,7 @@ Layerz Up is a small retro game for makers. Every "first" in 3D printing earns a
 
 ### The screen
 
-1. **Header:** language choice, level and XP, button to the next badge, pixel printer. The printer prints the current badge layer by layer, following the ticked steps.
+1. **Header:** language menu in the top left corner, level and XP, button to the next badge, pixel printer. The printer prints the current badge layer by layer, following the ticked steps.
 2. **Toolbar:** filters (all, to earn, earned) and print counter.
 3. **Worlds:** one colour band per world, with its grid of badges.
 4. **Badge sheet:** drawing, difficulty, equipment needed, steps, description.
@@ -190,7 +190,7 @@ The site uses the saved choice, otherwise the first browser language it supports
 3. **Translate every site text into all three languages**, with the same number of steps.
 4. **Write all documentation in English**, including code comments, commits and pull requests.
 5. **Call no third-party service**, whether fonts, scripts or analytics, without deciding on it first.
-6. **Put nothing private in the repository:** it is public, and GitHub Pages serves its files too.
+6. **Put nothing private in the repository:** it is public.
 
 ### Adding a badge
 
@@ -207,7 +207,7 @@ The site uses the saved choice, otherwise the first browser language it supports
 - [ ] Exporting, resetting and importing brings back the same game.
 - [ ] Nothing overflows at 360 px wide.
 
-Merging into `main` updates the public site.
+Merging into `main` runs `.github/workflows/deploy.yml`, which updates the public site. The workflow can also be started by hand from the Actions tab. It only publishes `index.html` and `fonts/`: add any new site file to its "Collect the site files" step. In the repository settings, the Pages source must be "GitHub Actions".
 
 ## 8. What's next
 
